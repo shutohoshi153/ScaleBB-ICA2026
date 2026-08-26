@@ -37,7 +37,7 @@ tables with the **Scale BB / APC extended model**.
 ## Project Layout
 
 ```
-KDB/
+EAS/
 ├── README.md                       # this file
 ├── requirements.txt
 ├── config.yaml                     # settings such as the observation-year end month
@@ -139,9 +139,9 @@ For the details and formulas of each rate_type, see [`docs/設計書.md`](./docs
 ## Scale BB Extended Model
 
 The SOA (2012) Mortality Improvement Scale BB, extended and applied to disease
-incidence/mortality rates, can be run and persisted from within KDB.
+incidence/mortality rates, can be run and persisted from within EAS.
 The algorithm itself lives in `scripts/scale_bb_model.py` (repo root);
-the KDB side acts as a thin wrapper (`src/experience_rate/scalebb.py`).
+the EAS side acts as a thin wrapper (`src/experience_rate/scalebb.py`).
 
 ### Workflow (CLI)
 

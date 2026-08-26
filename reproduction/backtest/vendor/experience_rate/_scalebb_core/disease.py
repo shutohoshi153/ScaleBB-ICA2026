@@ -2,7 +2,7 @@
 
 研究リポジトリ ``ScaleBB_Research/scripts/research/scale_bb_disease.py`` の
 ``cmd_fit`` / ``cmd_project`` を Python 関数として切り出したもの。
-KDB の ``scalebb.py`` が subprocess を経由せずに直接呼び出す。
+EAS の ``scalebb.py`` が subprocess を経由せずに直接呼び出す。
 
 公開 API::
 

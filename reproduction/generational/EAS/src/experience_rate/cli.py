@@ -169,7 +169,7 @@ def _make_parser() -> argparse.ArgumentParser:
     p_sb_heat.add_argument(
         "--output-dir",
         default="output/scalebb_figures",
-        help="図の出力ディレクトリ (KDB/output/scalebb_figures)",
+        help="図の出力ディレクトリ (EAS/output/scalebb_figures)",
     )
 
     p_sb_runs = sub.add_parser(
@@ -369,7 +369,7 @@ def cmd_summary(args, config) -> int:
 
 
 def cmd_build_incidence(args, config) -> int:
-    """KDB/scripts/build_incidence_panel.py を呼び出して incidence_panel を生成."""
+    """EAS/scripts/build_incidence_panel.py を呼び出して incidence_panel を生成."""
     import os
 
     script = db.PROJECT_ROOT / "scripts" / "build_incidence_panel.py"

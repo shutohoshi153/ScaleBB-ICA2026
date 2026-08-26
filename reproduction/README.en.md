@@ -19,7 +19,7 @@ reproduction/
 | Package | What it reproduces | Runtime | Input | Main outputs |
 |---|---|---|---|---|
 | **`backtest/`** | Backtest: point-forecast MAPE (Eqs. 3.9–3.10) and directional accuracy DA (Eqs. 3.11–3.12) for 3 cutoffs × ScaleBB × 3 baselines | Standalone scripts (`run_all.sh`) | Vital Statistics table 5-15 (bundled) | Validation tables and figures under `output/` |
-| **`generational/`** | APC fit/project → per-issue-year 1D assumed-rate tables (generational projection) | KDB CLI (`experience_rate`) | `mortality_apc_panel` (bundled) | Assumed-rate tables to be checked against `reference_output/` |
+| **`generational/`** | APC fit/project → per-issue-year 1D assumed-rate tables (generational projection) | EAS CLI (`experience_rate`) | `mortality_apc_panel` (bundled) | Assumed-rate tables to be checked against `reference_output/` |
 
 `backtest/` tests "whether Scale BB is suited to point forecasting" (conclusion: it loses on MAPE but gets the direction right),
 while `generational/` covers the stage of "running the improvement-rate framework forward to produce rate tables in a practice-ready distribution format."
@@ -30,7 +30,7 @@ Their scopes do not overlap.
 The following checks confirm that the shared directory is free of contradictions.
 
 1. **Identical algorithm core**: `backtest/vendor/experience_rate/_scalebb_core/` and
-   `generational/KDB/src/experience_rate/_scalebb_core/` are **bit-identical** (and also match the current KDB).
+   `generational/EAS/src/experience_rate/_scalebb_core/` are **bit-identical** (and also match the current EAS).
    Both packages use the same Scale BB / APC implementation (§3.2 Eqs. 3.1–3.6, §3.3 Eqs. 3.7–3.8).
 2. **Identical input mortality data**: both start from cause-of-death mortality rates from the e-Stat Vital Statistics (人口動態統計).
    For the shared cells (cancer / cerebrovascular / heart / hypertensive / total), an **exact match** (difference 0) was confirmed.
@@ -43,7 +43,7 @@ The following checks confirm that the shared directory is free of contradictions
 
 | Item | `backtest/` | `generational/` | Notes |
 |---|---|---|---|
-| `lam_col` (calendar-year smoothing) | 40 | 60 | backtest uses the KDB default (consistent with the BackTest report). generational uses 60 to suppress young-age noise after the age20 migration. Each is justified for its own use case (see the footnote in §3.2.3) |
+| `lam_col` (calendar-year smoothing) | 40 | 60 | backtest uses the EAS default (consistent with the BackTest report). generational uses 60 to suppress young-age noise after the age20 migration. Each is justified for its own use case (see the footnote in §3.2.3) |
 | Age range | 20–89 | 20–85 (age20 preset) | Minor setting-dependent difference |
 
 > The disease slug is unified as `heart_disease` (Hi05, heart diseases excluding hypertensive) in both packages.
@@ -54,8 +54,8 @@ The following checks confirm that the shared directory is free of contradictions
 # Backtest (regenerates all artifacts in a few minutes)
 cd backtest && bash run_all.sh
 
-# Generational assumed-rate tables (KDB CLI; details in generational/README.md §3–4)
-cd generational/KDB && python -m venv .venv && source .venv/bin/activate
+# Generational assumed-rate tables (EAS CLI; details in generational/README.md §3–4)
+cd generational/EAS && python -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt && export PYTHONPATH=src
 python -m experience_rate scalebb-apc-fit --source mortality --sex male \
   --disease cancer heart_disease cerebrovascular --use-preset --run-id male_repro

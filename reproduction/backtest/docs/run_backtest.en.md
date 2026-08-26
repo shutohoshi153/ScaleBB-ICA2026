@@ -80,7 +80,7 @@ For sex=total, draws per-disease MAPE trends by year (left panel) and mean relat
 
 ## 6. Constants and configuration
 
-**`SCALE_BB_CONFIG`** — hyperparameters identical to the KDB defaults in `config.yaml > scalebb_presets` (§3.2.3):
+**`SCALE_BB_CONFIG`** — hyperparameters identical to the EAS defaults in `config.yaml > scalebb_presets` (§3.2.3):
 
 | Key | Value | Meaning |
 |---|---|---|

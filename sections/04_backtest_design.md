@@ -20,13 +20,15 @@
 
 学習打切りを 3 通りに振ることで、パンデミック期をモデルの学習に含めるか否かを段階的に切り替える。
 
+表 4.1: 3 cutoff 設計 — 各 cutoff の学習期間・検証期間と COVID-19 の与え方
+
 | cutoff $y_c$ | 学習期間 | 学習観測年数 | 検証期間 | 予測ホライズン | COVID-19 の与え方 |
 |---|---|---:|---|---:|---|
 | 2014 | 1950–2014 | 15 | 2015–2024 | 10 年先 | 未知の外乱（学習にパンデミックを含めない） |
 | 2021 | 1950–2021 | 22 | 2022–2024 | 3 年先 | 学習済みショック（パンデミック期を学習に含む） |
 | 2022 | 1950–2022 | 23 | 2023–2024 | 2 年先 | パンデミック後を 1 年含め、直近データを最大活用 |
 
-![3 cutoff 設計の模式図 — 各 cutoff の学習期間・検証期間と COVID-19 期の位置関係](figures/fig_4_1_backtest_design.png)
+![](figures/fig_4_1_backtest_design.png)
 
 図 4.1: 3 cutoff 設計の模式図。各行が 1 つの cutoff に対応し、青が学習期間（1950–$y_c$、図中 train window）、赤が検証期間（$y_c+1$–2024、図中 validation window）、網掛けが COVID-19 の構造ブレイク期（2020–2022）を表す。cutoff = 2014 はブレイクを検証期間に含み（未知の外乱）、cutoff = 2021 / 2022 は学習期間に含む（学習済みショック）。（生成: `reproduction/backtest/make_paper_figures.py`）
 
@@ -46,6 +48,8 @@ $$
 N_{\text{cell}} = \underbrace{8}_{\text{疾病}} \times \underbrace{3}_{\text{性別}} \times \underbrace{14}_{\text{年齢区分}} \times \underbrace{H}_{\text{検証年数}}
 $$
 
+表 4.2: cutoff 別の検証セル数
+
 | cutoff | 検証年数 $H$ | 検証セル数 $N_{\text{cell}}$ |
 |---|---:|---:|
 | 2014 | 10 | 3,360 |
@@ -54,7 +58,7 @@ $$
 
 cutoff = 2014 はセル数が最大で、疾病別・年齢別の集計値が最も安定する。一方、cutoff = 2021 / 2022 は検証年数が短くセル数が少ないため、疾病間の指標のばらつきが大きくなる点に留意が必要である（§6 で cutoff = 2021 の方向性的中率が疾病によって大きく振れるのはこのためである）。
 
-なお、方向性的中率 DA（式 3.11–3.12）の評価対象は「実績変化が生じたセル」$\mathcal{D} = \{(x,y): \Delta_{\text{act}} \neq 0\}$ に限られるため、その有効セル数は上表の $N_{\text{cell}}$ より小さく、cutoff・疾病ごとに異なる。各集計の有効セル数は §6 の表に明示する。
+なお、方向性的中率 DA（式 3.11–3.12）の評価対象は「実績変化が生じたセル」$\mathcal{D} = \{(x,y): \Delta_{\text{act}} \neq 0\}$ に限られるため、その有効セル数は表 4.2 の $N_{\text{cell}}$ より小さく、cutoff・疾病ごとに異なる。各集計の有効セル数は §6 の表に明示する。
 
 ## 4.4 検証で測るもの（§3.4 の適用）
 
@@ -67,8 +71,10 @@ cutoff = 2014 はセル数が最大で、疾病別・年齢別の集計値が最
 
 ## 4.5 再現
 
-本章の 3 cutoff 設計は、再現パッケージ `reproduction/backtest/` の `run_all.sh` が一括で実行する。cutoff = 2014 の結果は `output/` 直下に、cutoff = 2021 / 2022 はそれぞれ `output/cutoff_2021/`・`output/cutoff_2022/` に生成され、`compare_cutoffs.py` が 3 cutoff の横断比較表（§5.2–5.3 の表・図 5.4–5.5 に対応）を出力する。各 cutoff の学習・検証期間は CLI 引数 `--train-cutoff` / `--validation-end` で明示的に指定される（§3 再現手順参照）。
+本章の 3 cutoff 設計は、再現パッケージ `reproduction/backtest/` の `run_all.sh` が一括で実行する。cutoff = 2014 の結果は `output/` 直下に、cutoff = 2021 / 2022 はそれぞれ `output/cutoff_2021/`・`output/cutoff_2022/` に生成され、`compare_cutoffs.py` が 3 cutoff の横断比較表（§5.2–5.3 の表・図 5.4–5.5 に対応）を出力する。各 cutoff の学習・検証期間は CLI 引数 `--train-cutoff` / `--validation-end` で明示的に指定される。再現手順の全体、期待される主要数値、および元スクリプトへの改変点は `reproduction/backtest/README.md` に記載している。
+
+> 利用可能性（Availability）: 本論文に付随する再現パッケージは https://github.com/shutohoshi153/scale-bb-d で公開している。本論文中のローカルパス表記（`reproduction/...`・`_scalebb_core/...`）はすべて同リポジトリを指す。ソースコードは MIT License、図は CC BY 4.0 で提供する。同梱の第三者データはいずれのライセンスの対象でもなく、各提供元の利用条件に従う（リポジトリの `DATA_SOURCES.md` に記載）。
 
 ---
 
-*本章で設定した 3 cutoff 設計に基づき、次章 §5 でまず点予測精度の結果を報告する。そこで得られる「Scale BB-D は全 cutoff で MAPE がベースラインに劣後する」という結果は、§4.2 の設計意図に照らせば失敗ではなく、§6 の方向性的中率の発見へと問いを立て直す出発点となる。*
+*次章では本設計を適用し、点予測精度の結果を報告する。*

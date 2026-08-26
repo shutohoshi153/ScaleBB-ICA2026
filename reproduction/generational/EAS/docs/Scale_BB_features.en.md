@@ -1,11 +1,11 @@
 [日本語](Scale_BB機能.md) | **English**
 
-# Scale BB Extended Model Feature Guide (KDB-Integrated Edition)
+# Scale BB Extended Model Feature Guide (EAS-Integrated Edition)
 
 *English translation of [Scale_BB機能.md](Scale_BB機能.md) (as of 2026-08-05). If the versions disagree, the Japanese version is authoritative.*
 
 This document describes the usage, data flow, and operating procedures of the
-**Scale BB extended model** integrated into KDB
+**Scale BB extended model** integrated into EAS
 (2D Whittaker-Henderson smoothing + future projection via a long-term-rate blend).
 
 The original implementation (research-side core) is:
@@ -14,7 +14,7 @@ The original implementation (research-side core) is:
 - `scripts/scale_bb_disease.py` … fit / project CLI (supports disease incidence and mortality rates)
 - `scripts/visualize_scale_bb_heatmaps.py` … heatmap / trajectory generation
 
-The KDB wrapper lives in `KDB/src/experience_rate/scalebb.py` and handles, in one pass:
+The EAS wrapper lives in `EAS/src/experience_rate/scalebb.py` and handles, in one pass:
 subprocess execution → reading the resulting CSV/Parquet → loading into SQLite.
 
 ---
@@ -22,7 +22,7 @@ subprocess execution → reading the resulting CSV/Parquet → loading into SQLi
 ## 1. Architecture Overview
 
 ```
-┌─────────────── KDB (SQLite + CLI) ─────────────┐
+┌─────────────── EAS (SQLite + CLI) ─────────────┐
 │  CLI: python -m experience_rate scalebb-*     │
 │  DB: scalebb_run / scalebb_improvement /      │
 │      scalebb_projection                        │
@@ -44,7 +44,7 @@ subprocess execution → reading the resulting CSV/Parquet → loading into SQLi
 **Design principles**
 
 - The core algorithms are consolidated under `scripts/` so they can also be reused on the research side.
-- KDB functions purely as a wrapper for "execute, persist, and query".
+- EAS functions purely as a wrapper for "execute, persist, and query".
 - Run results are always stored in SQLite (`scalebb_run`/`scalebb_improvement`/`scalebb_projection`)
   to enable comparison against past runs, regression analysis, and an audit trail.
 
@@ -106,7 +106,7 @@ Indexes:
 ## 3. CLI Reference
 
 All commands are run as `python -m experience_rate <subcommand>`.
-The `--config` option switches the path to `KDB/config.yaml`.
+The `--config` option switches the path to `EAS/config.yaml`.
 
 ### 3.1 scalebb-fit (Phase 1)
 
@@ -151,7 +151,7 @@ python -m experience_rate scalebb-heatmap `
     --long-term-rate 0.01 --convergence-year 2035 --horizon 2050
 ```
 
-Default output directory: `KDB/output/scalebb_figures/*.png`.
+Default output directory: `EAS/output/scalebb_figures/*.png`.
 
 ### 3.4 scalebb-runs
 
@@ -164,7 +164,7 @@ python -m experience_rate scalebb-runs --last 20
 ### 3.5 scalebb-load
 
 Load existing fit/projection CSV/Parquet files into the DB after the fact
-(e.g. to import results computed on another machine into KDB).
+(e.g. to import results computed on another machine into EAS).
 
 ```powershell
 python -m experience_rate scalebb-load --kind fit --file data/processed/scalebb_fit.parquet
@@ -176,7 +176,7 @@ python -m experience_rate scalebb-load --kind projection --file data/processed/s
 ### 4.1 Initial setup
 
 ```powershell
-cd c:\Github\IAJ_IT\KDB
+cd c:\Github\IAJ_IT\EAS
 pip install -r requirements.txt        # includes numpy, scipy, matplotlib, seaborn
 python -m experience_rate --config config.yaml init
 ```
@@ -240,10 +240,10 @@ ORDER BY year;
 
 | Symptom | Cause | Remedy |
 |---|---|---|
-| `FileNotFoundError: scale_bb_disease.py` | KDB cannot locate the repo root | Check that `REPO_ROOT` is resolved correctly at the top of `KDB/src/experience_rate/scalebb.py` |
+| `FileNotFoundError: scale_bb_disease.py` | EAS cannot locate the repo root | Check that `REPO_ROOT` is resolved correctly at the top of `EAS/src/experience_rate/scalebb.py` |
 | `IndexError: index N is out of bounds` | NaN columns are dropped during pivot and the matrix dimensions mismatch | The `_pivot()` helper in `scale_bb_disease.py` already reindexes the full age×year grid. Take care not to reintroduce this when making custom modifications |
 | Nothing shows up in `scalebb_run` | Ran with `load_to_db=False` / a different DB file is in use | Check `paths.database` in `config.yaml` |
-| No figures are produced | No PNG files in `KDB/output/scalebb_figures` | Run `scalebb-heatmap` first |
+| No figures are produced | No PNG files in `EAS/output/scalebb_figures` | Run `scalebb-heatmap` first |
 
 ---
 
@@ -251,12 +251,12 @@ ORDER BY year;
 
 | Kind | Path |
 |---|---|
-| DB schema | `KDB/sql/01_schema.sql` (last 3 tables) |
-| KDB wrapper | `KDB/src/experience_rate/scalebb.py` |
-| CLI | `KDB/src/experience_rate/cli.py` (`scalebb-*` subcommands) |
+| DB schema | `EAS/sql/01_schema.sql` (last 3 tables) |
+| EAS wrapper | `EAS/src/experience_rate/scalebb.py` |
+| CLI | `EAS/src/experience_rate/cli.py` (`scalebb-*` subcommands) |
 | Core algorithm | `scripts/scale_bb_model.py` |
 | fit/project CLI | `scripts/scale_bb_disease.py` |
 | Visualization | `scripts/visualize_scale_bb_heatmaps.py` |
 | Output (fit/proj) | `data/processed/scalebb_{fit,projection}.parquet` |
-| Output (figures) | `KDB/output/scalebb_figures/*.png` |
+| Output (figures) | `EAS/output/scalebb_figures/*.png` |
 | Theoretical background | `PDF/researchmortalityimprovebbreport.pdf`, `data/summary/abstract_draft_v2_ja.md` |

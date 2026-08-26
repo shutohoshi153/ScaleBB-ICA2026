@@ -10,7 +10,7 @@
 
 The **single path-definition module** that makes this package (`reproduction/backtest/`) runnable standalone, without depending on any other directory in the repository. It contains no processing logic — only path constants and the insertion of `vendor/` into `sys.path`.
 
-The original scripts walked to the repository root via `ROOT = Path(__file__).resolve().parents[2]` and referenced `KDB/src`, `ScaleBB_Research/data/raw`, and `MedicalInsuranceProduct/`; the 2026-07 repository reorganization invalidated those paths. By confining the substitution to this one module, the modifications on each script's side are limited to "a few path-anchor lines at the top (marked `# [REPRO]`)".
+The original scripts walked to the repository root via `ROOT = Path(__file__).resolve().parents[2]` and referenced `EAS/src`, `ScaleBB_Research/data/raw`, and `MedicalInsuranceProduct/`; the 2026-07 repository reorganization invalidated those paths. By confining the substitution to this one module, the modifications on each script's side are limited to "a few path-anchor lines at the top (marked `# [REPRO]`)".
 
 ## 2. Public constants
 

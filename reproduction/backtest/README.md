@@ -45,7 +45,7 @@ backtest/
 ├── make_paper_figures.py            [7] 論文掲載図の生成・収集 (→ ../../sections/figures/)
 ├── vendor/
 │   └── experience_rate/_scalebb_core/
-│       ├── model.py                 Scale BB コア (§3.2, 式 3.1–3.6)。KDB から無改変で同梱
+│       ├── model.py                 Scale BB コア (§3.2, 式 3.1–3.6)。EAS から無改変で同梱
 │       └── apc_model.py             APC 拡張 (§3.3, 式 3.7–3.8)。参照用に同梱
 ├── data/
 │   ├── raw/5-15_…_0003411659.csv    入力: 人口動態統計 5-15 表 (1950–2024)
@@ -94,10 +94,10 @@ backtest/
 
 同梱スクリプト 5 本は、研究側 `ScaleBB/BackTest_2015_2024/scripts/` の**アルゴリズム・集計・作図ロジックを一切変更していない**。改変したのは各ファイル先頭の**パスアンカー数行のみ**である:
 
-- 元は `ROOT = Path(__file__).resolve().parents[2]` でリポジトリルートを辿り、`KDB/src`・`ScaleBB_Research/data/raw`・`MedicalInsuranceProduct/` を参照していた。2026-07 のリポジトリ再編でこれらは無効化された。
+- 元は `ROOT = Path(__file__).resolve().parents[2]` でリポジトリルートを辿り、`EAS/src`・`ScaleBB_Research/data/raw`・`MedicalInsuranceProduct/` を参照していた。2026-07 のリポジトリ再編でこれらは無効化された。
 - 本パッケージでは、入力データとアルゴリズムコアを同梱し、`_paths.py` 1 か所で解決する。各スクリプトの改変箇所には `# [REPRO]` マーカーを付した。
 
-`vendor/experience_rate/_scalebb_core/` は KDB（`ValidationTools/KDB/src/experience_rate/_scalebb_core/`）からの**無改変コピー**であり、§3.2/§3.3 の数式に対応する実装そのものである。
+`vendor/experience_rate/_scalebb_core/` は EAS（`ValidationTools/EAS/src/experience_rate/_scalebb_core/`）からの**無改変コピー**であり、§3.2/§3.3 の数式に対応する実装そのものである。
 
 ## データ出典・ライセンス
 

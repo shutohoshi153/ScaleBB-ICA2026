@@ -8,7 +8,7 @@
 
 本パッケージ（`reproduction/backtest/`）を、リポジトリの他ディレクトリに依存せず単体実行可能にするための**唯一のパス定義モジュール**。処理ロジックは持たず、パス定数の定義と `sys.path` への `vendor/` 追加のみを行う。
 
-元スクリプト群は `ROOT = Path(__file__).resolve().parents[2]` でリポジトリルートを辿り `KDB/src`・`ScaleBB_Research/data/raw`・`MedicalInsuranceProduct/` を参照していたが、2026-07 のリポジトリ再編でこれらは無効化された。その差し替えを本モジュール 1 か所に閉じ込めることで、各スクリプト側の改変を「先頭のパスアンカー数行（`# [REPRO]` マーカー付き）」に限定している。
+元スクリプト群は `ROOT = Path(__file__).resolve().parents[2]` でリポジトリルートを辿り `EAS/src`・`ScaleBB_Research/data/raw`・`MedicalInsuranceProduct/` を参照していたが、2026-07 のリポジトリ再編でこれらは無効化された。その差し替えを本モジュール 1 か所に閉じ込めることで、各スクリプト側の改変を「先頭のパスアンカー数行（`# [REPRO]` マーカー付き）」に限定している。
 
 ## 2. 公開定数
 

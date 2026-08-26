@@ -47,7 +47,7 @@ backtest/
 ├── make_paper_figures.py            [7] Generation and collection of paper figures (→ ../../sections/figures/)
 ├── vendor/
 │   └── experience_rate/_scalebb_core/
-│       ├── model.py                 Scale BB core (§3.2, Eqs. 3.1–3.6). Bundled unmodified from KDB
+│       ├── model.py                 Scale BB core (§3.2, Eqs. 3.1–3.6). Bundled unmodified from EAS
 │       └── apc_model.py             APC extension (§3.3, Eqs. 3.7–3.8). Bundled for reference
 ├── data/
 │   ├── raw/5-15_…_0003411659.csv    Input: Vital Statistics table 5-15 (1950–2024)
@@ -96,10 +96,10 @@ The DA of `naive_last` is 0.00 in every cell because, by construction, $\Delta_{
 
 The 5 bundled scripts make **no change whatsoever to the algorithm, aggregation, or plotting logic** of the research-side `ScaleBB/BackTest_2015_2024/scripts/`. The only modifications are the **few path-anchor lines at the top of each file**:
 
-- Originally, `ROOT = Path(__file__).resolve().parents[2]` walked up to the repository root and referenced `KDB/src`, `ScaleBB_Research/data/raw`, and `MedicalInsuranceProduct/`. These were invalidated by the 2026-07 repository reorganization.
+- Originally, `ROOT = Path(__file__).resolve().parents[2]` walked up to the repository root and referenced `EAS/src`, `ScaleBB_Research/data/raw`, and `MedicalInsuranceProduct/`. These were invalidated by the 2026-07 repository reorganization.
 - In this package, the input data and algorithm core are bundled, and paths are resolved in a single place, `_paths.py`. Each modified location in the scripts is marked with a `# [REPRO]` marker.
 
-`vendor/experience_rate/_scalebb_core/` is an **unmodified copy** from KDB (`ValidationTools/KDB/src/experience_rate/_scalebb_core/`), and is the very implementation corresponding to the equations in §3.2/§3.3.
+`vendor/experience_rate/_scalebb_core/` is an **unmodified copy** from EAS (`ValidationTools/EAS/src/experience_rate/_scalebb_core/`), and is the very implementation corresponding to the equations in §3.2/§3.3.
 
 ## Data Sources and License
 

@@ -15,4 +15,4 @@
 | `make_calibration_recovery_figure.py` | [make_calibration_recovery_figure.md](make_calibration_recovery_figure.md) | §6.5（図 6.3） |
 | `make_paper_figures.py` | [make_paper_figures.md](make_paper_figures.md) | §3・§4 説明図、§5・§6 成果図 |
 
-各設計書には英訳（`<name>.en.md`）が併設されている。`vendor/experience_rate/_scalebb_core/` の実装解説は KDB 側ドキュメント（`設計書.md` / `design_document.en.md`）を参照。
+各設計書には英訳（`<name>.en.md`）が併設されている。`vendor/experience_rate/_scalebb_core/` の実装解説は EAS 側ドキュメント（`設計書.md` / `design_document.en.md`）を参照。

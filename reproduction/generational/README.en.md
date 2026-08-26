@@ -19,12 +19,12 @@ and the outputs were confirmed to match the reference outputs (see §5).
 ## 1. Important Note on Data Provenance (to Prevent Misunderstanding)
 
 - **The input data for the assumed incidence rate tables is disease-specific mortality from the e-Stat Vital Statistics (人口動態統計)**
-  (`KDB/data/processed/mortality_apc_panel.parquet`; mortality rates are used as a proxy for incidence rates).
+  (`EAS/data/processed/mortality_apc_panel.parquet`; mortality rates are used as a proxy for incidence rates).
 - **The data originating from the National Cancer Center = National Cancer Registry (NCR) incidence rates**
-  (`KDB/data/RowData/cancer_incidenceNCR(2016-2023).xls`; source: National Cancer Center
+  (`EAS/data/RowData/cancer_incidenceNCR(2016-2023).xls`; source: National Cancer Center
   Cancer Information Service, "Cancer Statistics" (National Cancer Registry)) are
   **not** an input to the assumed-rate tables; they are used as the **highest-quality (A-tier) benchmark** of true incidence
-  (`KDB/scripts/build_cancer_registry_panel.py` converts them into an incidence panel → stored in `population_incidence`
+  (`EAS/scripts/build_cancer_registry_panel.py` converts them into an incidence panel → stored in `population_incidence`
   with `rate_type='registry'`). The bundled `.xls` is the original file downloaded from the provider, unmodified;
   the post-panelization figures are derived products of this research (the provider bears no responsibility for the processed results).
 - Quantification of the divergence between the mortality-based assumed rates and the cancer-registry incidence rates is
@@ -41,11 +41,11 @@ and the outputs were confirmed to match the reference outputs (see §5).
 
 | Path | Contents |
 | --- | --- |
-| `KDB/` | Runtime environment (a copy of the self-contained SQLite + Python application). Includes scripts, algorithm core, configuration, and input data |
-| `KDB/scripts/build_cancer_registry_panel.py` | **Cancer registry (NCR) → incidence panel** conversion script |
-| `KDB/data/lifetable/seimeihyo960718.xlsx` | Standard life tables (source: the 7 series of "Standard Life Tables 1996 / 2007 / 2018" published by The Institute of Actuaries of Japan (公益社団法人日本アクチュアリー会), bundled into a single workbook). Used for validity checks of the input data (§4.3) |
-| `KDB/src/experience_rate/_scalebb_core/` | ScaleBB / APC algorithm core (2D Whittaker-Henderson, cohort penalty, generational projection) |
-| `KDB/config.yaml` | Parameter presets (currently in the **age-20-start (age20)** configuration state) |
+| `EAS/` | Runtime environment (a copy of the self-contained SQLite + Python application). Includes scripts, algorithm core, configuration, and input data |
+| `EAS/scripts/build_cancer_registry_panel.py` | **Cancer registry (NCR) → incidence panel** conversion script |
+| `EAS/data/lifetable/seimeihyo960718.xlsx` | Standard life tables (source: the 7 series of "Standard Life Tables 1996 / 2007 / 2018" published by The Institute of Actuaries of Japan (公益社団法人日本アクチュアリー会), bundled into a single workbook). Used for validity checks of the input data (§4.3) |
+| `EAS/src/experience_rate/_scalebb_core/` | ScaleBB / APC algorithm core (2D Whittaker-Henderson, cohort penalty, generational projection) |
+| `EAS/config.yaml` | Parameter presets (currently in the **age-20-start (age20)** configuration state) |
 | `docs/apc_predicted_rate_tables_by_sex_20260423.md` | **Specification and process document**: purpose, inputs, full pipeline diagram, all reproduction commands, result summary |
 | `docs/age20_pipeline_migration_20260423.md` | Background and configuration changes for the age-20-start extension |
 | `reference_output/` | **Reference outputs for trace verification** (a snapshot of the current artifacts generated on the research side) |
@@ -54,14 +54,14 @@ and the outputs were confirmed to match the reference outputs (see §5).
 | `reference_output/predicted_rate_tables/` | Legacy AP version (for comparison) |
 | `reference_output/scalebb_apc_*.parquet etc.` | Intermediate artifacts of fit / projection |
 
-Repository originals: `KDB` is from `ICA/ValidationTools/KDB/`, and the specification documents are from `ICA/ScaleBB/Research/docs/`.
+Repository originals: `EAS` is from `ICA/ValidationTools/EAS/`, and the specification documents are from `ICA/ScaleBB/Research/docs/`.
 To reduce size, the raw e-Stat data (`estat_api/`, `estat_processed/`, ~235MB) is not bundled
-(the pre-built panels are bundled in `KDB/data/processed/`).
+(the pre-built panels are bundled in `EAS/data/processed/`).
 
 > **On the exclusion of the experience-rate (A/E) analysis features**
 > This research uses no actual in-force, movement, or claims data whatsoever,
 > and does not use experience-rate (A/E) analysis. Therefore the following features of the
-> original `KDB` are **excluded from this distribution**. What is bundled is only the path
+> original `EAS` are **excluded from this distribution**. What is bundled is only the path
 > that takes population statistics (e-Stat / National Cancer Registry) as input.
 >
 > - Individual medical insurance importers (the `ins_*` tables, `import-validate` / `import-table` /
@@ -70,14 +70,14 @@ To reduce size, the raw e-Stat data (`estat_api/`, `estat_processed/`, ~235MB) i
 > - Web UI / REST API (`serve`, the FastAPI stack)
 > - Sample policy data generation (`generate_medical_sample.py` / `generate_lapse_sample.py`)
 >
-> To consult these features in the original, see `ICA/ValidationTools/KDB/`.
+> To consult these features in the original, see `ICA/ValidationTools/EAS/`.
 
 ## 3. Setup
 
-Python 3.11+ is assumed. Everything is run directly under the `KDB/` directory.
+Python 3.11+ is assumed. Everything is run directly under the `EAS/` directory.
 
 ```bash
-cd Paper_ICA2026/reproduction/generational/KDB
+cd Paper_ICA2026/reproduction/generational/EAS
 python -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
 export PYTHONPATH=src
@@ -87,7 +87,7 @@ python -m experience_rate init --drop   # Initialize the SQLite schema
 
 > The command examples in the specification document use PowerShell notation (`` ` `` line continuation, `$env:PYTHONPATH`)
 > and the old directory layout (`../data/processed/...`). In this environment, read them as bash +
-> KDB-relative paths (`data/processed/...`) — the steps below are already converted.
+> EAS-relative paths (`data/processed/...`) — the steps below are already converted.
 
 ## 4. Reproduction Procedure
 
@@ -175,8 +175,8 @@ scalebb-apc-project → scalebb-gen-table` was executed and `predicted_rate_canc
 was compared against the reference output. **All 46 rows matched to about 15 significant digits**
 (relative difference ~1e-15; differences only in the last digit, attributable to floating-point operation ordering).
 The artifacts of this verification run
-(`KDB/experience_rate.db`, `KDB/data/processed/scalebb_apc_fit_male.*` /
-`scalebb_apc_projection_male.*`, `KDB/data/processed/predicted_rate_verify/`) have been
+(`EAS/experience_rate.db`, `EAS/data/processed/scalebb_apc_fit_male.*` /
+`scalebb_apc_projection_male.*`, `EAS/data/processed/predicted_rate_verify/`) have been
 left in place as-is. To re-run from scratch, rebuild the DB with `init --drop`.
 
 Other verification means:
@@ -192,5 +192,5 @@ Other verification means:
 | Pipeline purpose, inputs, overall diagram, parameters, results | `docs/apc_predicted_rate_tables_by_sex_20260423.md` |
 | Motivation and configuration diff of the age-20-start extension | `docs/age20_pipeline_migration_20260423.md` |
 | Mathematical formulation (APC, identifiability) | `../../../ScaleBB/Research/docs/methodology_apc_extension_20260422.md` (corresponds to paper §3.3) |
-| CLI in general, DB schema | `KDB/README.md`, `KDB/docs/Scale_BB機能.md` |
-| I/O specification of the NCR panelization | Docstring at the top of `KDB/scripts/build_cancer_registry_panel.py` |
+| CLI in general, DB schema | `EAS/README.md`, `EAS/docs/Scale_BB機能.md` |
+| I/O specification of the NCR panelization | Docstring at the top of `EAS/scripts/build_cancer_registry_panel.py` |

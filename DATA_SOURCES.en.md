@@ -27,13 +27,13 @@ subject to the terms of its provider.
 
 | Item | Details |
 | --- | --- |
-| File | `reproduction/generational/KDB/data/RowData/cancer_incidenceNCR(2016-2023).xls` |
+| File | `reproduction/generational/EAS/data/RowData/cancer_incidenceNCR(2016-2023).xls` |
 | Status | **Original file as downloaded** from the provider (unmodified) |
 | Use | A-tier benchmark as the true incidence rate (§3.3; generational README §1) |
 | Terms of use | Reproduction permitted with attribution. No prior application required. Use is conditional on keeping the original content unmodified |
 | Provider's terms page | https://ganjoho.jp/aboutus/attention/copyright.html |
 
-**Derived data:** `reproduction/generational/KDB/scripts/build_cancer_registry_panel.py`
+**Derived data:** `reproduction/generational/EAS/scripts/build_cancer_registry_panel.py`
 in this package converts the original file above into a panel by age group and sex,
 producing `data/processed/incidence_panel.csv` (rows with `rate_type='registry'`).
 This conversion and the resulting figures are the work of the authors of this study,
@@ -55,7 +55,7 @@ Center is not responsible for the processed figures.
 
 | Item | Details |
 | --- | --- |
-| File | `reproduction/generational/KDB/data/lifetable/seimeihyo960718.xlsx` |
+| File | `reproduction/generational/EAS/data/lifetable/seimeihyo960718.xlsx` |
 | Contents | Seven series: Standard Life Table 1996 for life insurance (for death coverage; for post-commencement annuities), Standard Life Table 2007 for life insurance (for death coverage; for post-commencement annuities), Standard Life Table 2007 for third-sector insurance, Standard Life Table 2018 for life insurance (for death coverage), and Standard Life Table 2018 for third-sector insurance |
 | Original data before processing | The seven standard life table series above (published by the Institute of Actuaries of Japan). The bundled file bundles these published values into a single workbook readable by the validation scripts |
 | Use | Validation of the input mortality data only (generational README §4.3). Not used in the pipeline that generates the assumed-rate tables |
@@ -72,7 +72,7 @@ Center is not responsible for the processed figures.
 | Item | Details |
 | --- | --- |
 | File | `reproduction/backtest/data/raw/5-15_死因_性_5歳階級_年次_死亡数率__0003411659.csv` (statistical table ID 0003411659: deaths and death rates by cause of death, sex, and 5-year age group, annual, 1950–2024) |
-| Derived files | `reproduction/backtest/data/prebuilt_disease_panel_mortality.csv`, `reproduction/generational/KDB/data/processed/mortality_apc_panel.*`, and the `rate_type='mortality'` rows of `incidence_panel.csv` |
+| Derived files | `reproduction/backtest/data/prebuilt_disease_panel_mortality.csv`, `reproduction/generational/EAS/data/processed/mortality_apc_panel.*`, and the `rate_type='mortality'` rows of `incidence_panel.csv` |
 | Use | Primary input of this study (cause-specific mortality rates). The entire pipeline of §3.1–§3.4 |
 | Terms of use | Under the Government of Japan Standard Terms of Use (version 2.0), reproduction, adaptation, and commercial use are permitted with attribution |
 
@@ -85,7 +85,7 @@ Center is not responsible for the processed figures.
 
 | Item | Details |
 | --- | --- |
-| Derived files | The `rate_type='initial_visit'` / `'discharge'` rows of `reproduction/generational/KDB/data/processed/incidence_panel.csv`, and `los_panel.csv` (each row retains the source statistical table ID in the `source_table` column) |
+| Derived files | The `rate_type='initial_visit'` / `'discharge'` rows of `reproduction/generational/EAS/data/processed/incidence_panel.csv`, and `los_panel.csv` (each row retains the source statistical table ID in the `source_table` column) |
 | Use | Incidence-rate proxies based on consultation rates and average length of stay (B/C-tier reference series) |
 | Terms of use | Under the Government of Japan Standard Terms of Use (version 2.0), reproduction, adaptation, and commercial use are permitted with attribution |
 | Note | To reduce repository size, the raw e-Stat data itself is not bundled (only the constructed panels are included) |

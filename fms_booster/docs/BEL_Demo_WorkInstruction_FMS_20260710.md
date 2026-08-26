@@ -52,7 +52,7 @@
 | `ICS_T` | ICS Trend shock | 0.000 (0.0%) | なし | ICS改善率ゼロ・ストレス |
 | `ICS_C` | ICS Trend+Level | 0.000 (0.0%) | 率を一律 ×1.125 | ICS合成ストレス |
 
-共通パラメータ(全シナリオ固定): `convergence_year=2035`、`lam_row=40, lam_col=40, diff_order=2`、`age_taper_start=90, age_taper_end=120`(KDB `config.yaml > scalebb_presets > defaults` 準拠)。Phase 1 のfitはLに依存しないため、**fitは1回だけ実行し、Phase 2(project)のみシナリオ別に再実行**する。
+共通パラメータ(全シナリオ固定): `convergence_year=2035`、`lam_row=40, lam_col=40, diff_order=2`、`age_taper_start=90, age_taper_end=120`(EAS `config.yaml > scalebb_presets > defaults` 準拠)。Phase 1 のfitはLに依存しないため、**fitは1回だけ実行し、Phase 2(project)のみシナリオ別に再実行**する。
 
 ## 3. モデルポイント定義(8点)
 
@@ -80,7 +80,7 @@
 #
 # 【入力】
 #   - ScaleBB/BackTest_2015_2024/data/disease_panel_mortality.csv(率パネル)
-#   - KDBベンダリングコアのfit_scale_bb / project_scale_bb / ScaleBBConfig
+#   - EASベンダリングコアのfit_scale_bb / project_scale_bb / ScaleBBConfig
 #
 # 【処理】
 #   1. 対象疾病(cancer, heart_broad, cerebrovascular)×性別(male, female)ごとに

@@ -13,7 +13,7 @@ incidence rate pipeline — which previously defaulted to a **start age of 40** 
 so that **every layer starts at age 20**.
 
 This document records the **changes and verification results across all layers**:
-the parquet panels generated from `KDB/data/RowData/`, the KDB CLI / Web UI /
+the parquet panels generated from `EAS/data/RowData/`, the EAS CLI / Web UI /
 REST API, and the research backtest / visualization scripts.
 
 ## 2. Preliminary Investigation: The Raw-Data Layer Already Supports Age 20
@@ -41,9 +41,9 @@ support age 20).
 | Script | Input | Output | Age filter |
 |---|---|---|---|
 | `scripts/build_disease_panel.py` | e-Stat 5-15, Z3-2, Z4-4, Z5-2, Z68 | `mortality_apc_panel.parquet` and others | **None** (all ages retained) |
-| `KDB/scripts/build_mortality_incidence_panel.py` | `mortality_apc_panel.parquet` | `incidence_panel` (mortality) | **None** |
-| `KDB/scripts/build_incidence_panel.py` | Panels for each rate_type | `incidence_panel.csv` | **None** |
-| `KDB/src/experience_rate/etl.py` | `incidence_panel.csv` | `population_incidence` table | **None** |
+| `EAS/scripts/build_mortality_incidence_panel.py` | `mortality_apc_panel.parquet` | `incidence_panel` (mortality) | **None** |
+| `EAS/scripts/build_incidence_panel.py` | Panels for each rate_type | `incidence_panel.csv` | **None** |
+| `EAS/src/experience_rate/etl.py` | `incidence_panel.csv` | `population_incidence` table | **None** |
 
 → **No changes needed from raw data → panel → DB.** The problem was that
 **age_min=40 was hard-coded as the default** in the downstream analysis
@@ -51,25 +51,25 @@ scripts, CLI, and Web UI.
 
 ## 3. Changes Made — Complete File List
 
-### 3.1 KDB core (production)
+### 3.1 EAS core (production)
 
 | File | Location changed | Change |
 |---|---|---|
-| `KDB/config.yaml` | `scalebb_presets.defaults.age_min` | 40 → **20** |
-| `KDB/config.yaml` | `scalebb_presets.defaults.lam_col` | 40.0 → **60.0** (suppresses young-age noise) |
-| `KDB/config.yaml` | `scalebb_presets.generational.issue_age` | 40 → **20** |
-| `KDB/config.yaml` | `scalebb_presets.generational.age_min` | 40 → **20** |
-| `KDB/src/experience_rate/cli.py` | `scalebb-fit --age-min default` | 40 → **20** |
-| `KDB/src/experience_rate/cli.py` | `scalebb-heatmap --age-min default` | 40 → **20** |
-| `KDB/src/experience_rate/cli.py` | `_merge_preset_apc` fallback | 40 → **20** |
-| `KDB/src/experience_rate/scalebb.py` | `run_fit()` / `run_heatmap()` argument defaults | 40 → **20** (×2) |
-| `KDB/src/experience_rate/scalebb_apc.py` | `run_apc_fit()` argument default | 40 → **20** |
-| `KDB/src/experience_rate/web/app.py` | `ScaleBBFitRequest.age_min` | 40 → **20** |
-| `KDB/src/experience_rate/web/app.py` | `ScaleBBFitRequest.lam_col` | 40.0 → **60.0** |
-| `KDB/src/experience_rate/web/app.py` | `ScaleBBHeatmapRequest.age_min` | 40 → **20** |
-| `KDB/src/experience_rate/web/static/index.html` | `#sb-fit-age-min` value attribute | 40 → **20** |
-| `KDB/docs/Scale_BB機能.md` | age_min defaults table / sample code | 40 → **20** (5 places) |
-| `KDB/README.md` | Sample code | 40 → **20** (2 places) |
+| `EAS/config.yaml` | `scalebb_presets.defaults.age_min` | 40 → **20** |
+| `EAS/config.yaml` | `scalebb_presets.defaults.lam_col` | 40.0 → **60.0** (suppresses young-age noise) |
+| `EAS/config.yaml` | `scalebb_presets.generational.issue_age` | 40 → **20** |
+| `EAS/config.yaml` | `scalebb_presets.generational.age_min` | 40 → **20** |
+| `EAS/src/experience_rate/cli.py` | `scalebb-fit --age-min default` | 40 → **20** |
+| `EAS/src/experience_rate/cli.py` | `scalebb-heatmap --age-min default` | 40 → **20** |
+| `EAS/src/experience_rate/cli.py` | `_merge_preset_apc` fallback | 40 → **20** |
+| `EAS/src/experience_rate/scalebb.py` | `run_fit()` / `run_heatmap()` argument defaults | 40 → **20** (×2) |
+| `EAS/src/experience_rate/scalebb_apc.py` | `run_apc_fit()` argument default | 40 → **20** |
+| `EAS/src/experience_rate/web/app.py` | `ScaleBBFitRequest.age_min` | 40 → **20** |
+| `EAS/src/experience_rate/web/app.py` | `ScaleBBFitRequest.lam_col` | 40.0 → **60.0** |
+| `EAS/src/experience_rate/web/app.py` | `ScaleBBHeatmapRequest.age_min` | 40 → **20** |
+| `EAS/src/experience_rate/web/static/index.html` | `#sb-fit-age-min` value attribute | 40 → **20** |
+| `EAS/docs/Scale_BB機能.md` | age_min defaults table / sample code | 40 → **20** (5 places) |
+| `EAS/README.md` | Sample code | 40 → **20** (2 places) |
 
 ### 3.2 Research scripts (`scripts/`)
 
@@ -157,7 +157,7 @@ L=1%/year (×0.82) plus the APC re-smoothing effect.
 
 ```
 [RAW DATA]                                   [includes data from age 20 onward]
-  KDB/data/RowData/
+  EAS/data/RowData/
     ├ estat_processed/vital_statistics/5-15_…csv   (cause of death × 5-yr age × year)
     ├ estat_processed/patient_survey/Z*.csv
     ├ estat_processed/population/pop_5yr_age_…csv
@@ -169,8 +169,8 @@ L=1%/year (×0.82) plus the APC re-smoothing effect.
     → data/processed/age_period_panel.parquet
     → data/processed/disease_period_panel.parquet
          ↓
-[KDB INCIDENCE LOAD]                         [no age filter]
-  KDB/scripts/build_incidence_panel.py
+[EAS INCIDENCE LOAD]                         [no age filter]
+  EAS/scripts/build_incidence_panel.py
   python -m experience_rate load-incidence
     → population_incidence table
          ↓

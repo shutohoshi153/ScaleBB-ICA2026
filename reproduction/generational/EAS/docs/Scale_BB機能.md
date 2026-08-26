@@ -1,8 +1,8 @@
 ﻿**日本語** | [English](Scale_BB_features.en.md)
 
-# Scale BB 拡張モデル機能ガイド (KDB 統合版)
+# Scale BB 拡張モデル機能ガイド (EAS 統合版)
 
-本ドキュメントは、KDB に統合した **Scale BB 拡張モデル**
+本ドキュメントは、EAS に統合した **Scale BB 拡張モデル**
 (2D Whittaker-Henderson 平滑化 + 長期率ブレンドによる将来投影)
 の使い方・データフロー・運用手順をまとめたものです。
 
@@ -12,7 +12,7 @@
 - `scripts/scale_bb_disease.py` … fit / project CLI (疾病発生率・死亡率対応)
 - `scripts/visualize_scale_bb_heatmaps.py` … ヒートマップ/トラジェクトリ生成
 
-KDB ラッパは `KDB/src/experience_rate/scalebb.py` にあり、
+EAS ラッパは `EAS/src/experience_rate/scalebb.py` にあり、
 サブプロセス実行 → 結果 CSV/Parquet を読み込み → SQLite へロード、
 までを一括処理します。
 
@@ -21,7 +21,7 @@ KDB ラッパは `KDB/src/experience_rate/scalebb.py` にあり、
 ## 1. アーキテクチャ概要
 
 ```
-┌─────────────── KDB (SQLite + CLI) ─────────────┐
+┌─────────────── EAS (SQLite + CLI) ─────────────┐
 │  CLI: python -m experience_rate scalebb-*     │
 │  DB: scalebb_run / scalebb_improvement /      │
 │      scalebb_projection                        │
@@ -43,7 +43,7 @@ KDB ラッパは `KDB/src/experience_rate/scalebb.py` にあり、
 **設計方針**
 
 - コア算法は `scripts/` 配下に集約しリサーチ側でも再利用可能にする。
-- KDB はあくまで「実行・永続化・参照」のラッパとして機能する。
+- EAS はあくまで「実行・永続化・参照」のラッパとして機能する。
 - 実行結果は常に SQLite (`scalebb_run`/`scalebb_improvement`/`scalebb_projection`)
   に保存し、過去実行との比較 / 回帰分析 / 監査証跡 を確保する。
 
@@ -105,7 +105,7 @@ PRIMARY KEY (run_id, disease_id, sex, section, age, year)
 ## 3. CLI リファレンス
 
 すべて `python -m experience_rate <subcommand>` で実行。
-`--config` オプションで `KDB/config.yaml` のパスを切り替え可能。
+`--config` オプションで `EAS/config.yaml` のパスを切り替え可能。
 
 ### 3.1 scalebb-fit (Phase 1)
 
@@ -150,7 +150,7 @@ python -m experience_rate scalebb-heatmap `
     --long-term-rate 0.01 --convergence-year 2035 --horizon 2050
 ```
 
-デフォルト出力先: `KDB/output/scalebb_figures/*.png`。
+デフォルト出力先: `EAS/output/scalebb_figures/*.png`。
 
 ### 3.4 scalebb-runs
 
@@ -163,7 +163,7 @@ python -m experience_rate scalebb-runs --last 20
 ### 3.5 scalebb-load
 
 既存の fit/projection CSV/Parquet を DB に後入れロード
-(別マシンで計算した結果を KDB に取り込む場合など)。
+(別マシンで計算した結果を EAS に取り込む場合など)。
 
 ```powershell
 python -m experience_rate scalebb-load --kind fit --file data/processed/scalebb_fit.parquet
@@ -175,7 +175,7 @@ python -m experience_rate scalebb-load --kind projection --file data/processed/s
 ### 4.1 初期セットアップ
 
 ```powershell
-cd c:\Github\IAJ_IT\KDB
+cd c:\Github\IAJ_IT\EAS
 pip install -r requirements.txt        # numpy, scipy, matplotlib, seaborn を含む
 python -m experience_rate --config config.yaml init
 ```
@@ -239,10 +239,10 @@ ORDER BY year;
 
 | 症状 | 原因 | 対処 |
 |---|---|---|
-| `FileNotFoundError: scale_bb_disease.py` | KDB が repo root を見つけられない | `REPO_ROOT` が `KDB/src/experience_rate/scalebb.py` 冒頭で正しく解決されているか確認 |
+| `FileNotFoundError: scale_bb_disease.py` | EAS が repo root を見つけられない | `REPO_ROOT` が `EAS/src/experience_rate/scalebb.py` 冒頭で正しく解決されているか確認 |
 | `IndexError: index N is out of bounds` | pivot 時に NaN 列が drop され行列寸法が食い違う | `scale_bb_disease.py` の `_pivot()` ヘルパで全 age×year を reindex 済み。独自改修時は再現注意 |
 | `scalebb_run` に何も表示されない | `load_to_db=False` で実行した / DB ファイルが別 | `config.yaml` の `paths.database` を確認 |
-| 図が出力されない | `KDB/output/scalebb_figures` に PNG が無い | `scalebb-heatmap` を先に実行 |
+| 図が出力されない | `EAS/output/scalebb_figures` に PNG が無い | `scalebb-heatmap` を先に実行 |
 
 ---
 
@@ -250,13 +250,13 @@ ORDER BY year;
 
 | 種別 | パス |
 |---|---|
-| DB スキーマ | `KDB/sql/01_schema.sql` (末尾 3 テーブル) |
-| KDB ラッパ | `KDB/src/experience_rate/scalebb.py` |
-| CLI | `KDB/src/experience_rate/cli.py` (`scalebb-*` サブコマンド) |
+| DB スキーマ | `EAS/sql/01_schema.sql` (末尾 3 テーブル) |
+| EAS ラッパ | `EAS/src/experience_rate/scalebb.py` |
+| CLI | `EAS/src/experience_rate/cli.py` (`scalebb-*` サブコマンド) |
 | コア算法 | `scripts/scale_bb_model.py` |
 | fit/project CLI | `scripts/scale_bb_disease.py` |
 | 可視化 | `scripts/visualize_scale_bb_heatmaps.py` |
 | 出力 (fit/proj) | `data/processed/scalebb_{fit,projection}.parquet` |
-| 出力 (図) | `KDB/output/scalebb_figures/*.png` |
+| 出力 (図) | `EAS/output/scalebb_figures/*.png` |
 | 理論背景 | `PDF/researchmortalityimprovebbreport.pdf`, `data/summary/abstract_draft_v2_ja.md` |
 

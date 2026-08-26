@@ -54,7 +54,7 @@
 | `ICS_T` | ICS Trend shock | 0.000 (0.0%) | None | ICS zero-improvement stress |
 | `ICS_C` | ICS Trend+Level | 0.000 (0.0%) | Multiply rates uniformly ×1.125 | ICS combined stress |
 
-Common parameters (fixed across all scenarios): `convergence_year=2035`, `lam_row=40, lam_col=40, diff_order=2`, `age_taper_start=90, age_taper_end=120` (per KDB `config.yaml > scalebb_presets > defaults`). Since the Phase 1 fit does not depend on L, **run the fit only once and re-run only Phase 2 (project) per scenario**.
+Common parameters (fixed across all scenarios): `convergence_year=2035`, `lam_row=40, lam_col=40, diff_order=2`, `age_taper_start=90, age_taper_end=120` (per EAS `config.yaml > scalebb_presets > defaults`). Since the Phase 1 fit does not depend on L, **run the fit only once and re-run only Phase 2 (project) per scenario**.
 
 ## 3. Model Point Definitions (8 points)
 
@@ -82,7 +82,7 @@ Common parameters (fixed across all scenarios): `convergence_year=2035`, `lam_ro
 #
 # [Inputs]
 #   - ScaleBB/BackTest_2015_2024/data/disease_panel_mortality.csv (rate panel)
-#   - fit_scale_bb / project_scale_bb / ScaleBBConfig from the KDB vendored core
+#   - fit_scale_bb / project_scale_bb / ScaleBBConfig from the EAS vendored core
 #
 # [Processing]
 #   1. For each target disease (cancer, heart_broad, cerebrovascular) × sex (male, female),

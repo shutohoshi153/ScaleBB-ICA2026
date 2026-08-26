@@ -1,7 +1,7 @@
-insurance_disease_id,insurance_disease_label_ja,kdb_disease_id,estat_row_label,estat_file_examples,icd10_chapter,icd10_codes,preferred_rate_type,correspondence,notes
-cancer,がん(悪性新生物),cancer,（悪性新生物＜腫瘍＞）（再掲）,Z68.txt|Z70.txt|Z69.txt|Z71.txt|z00124_*.txt,II,C00-C96,registry,one_to_one,KDB は全国がん登録を優先。患者調査由来は近似用。
+insurance_disease_id,insurance_disease_label_ja,eas_disease_id,estat_row_label,estat_file_examples,icd10_chapter,icd10_codes,preferred_rate_type,correspondence,notes
+cancer,がん(悪性新生物),cancer,（悪性新生物＜腫瘍＞）（再掲）,Z68.txt|Z70.txt|Z69.txt|Z71.txt|z00124_*.txt,II,C00-C96,registry,one_to_one,EAS は全国がん登録を優先。患者調査由来は近似用。
 heart_disease,心疾患(広義・高血圧性除く),heart_disease,（心疾患（高血圧性のものを除く））（再掲）,Z68.txt|Z70.txt,IX,I00-I52,initial_visit,one_to_one,LDLH特約で weight=0.4 として使用。
-heart_ischemic,心疾患(狭義・虚血性心疾患/急性心筋梗塞),ischemic_heart,虚血性心疾患（再掲）,Z68.txt|Z70.txt,IX,I20-I25,mortality,one_to_one,3大疾病の急性心筋梗塞相当。KDBは死亡率を採用。
+heart_ischemic,心疾患(狭義・虚血性心疾患/急性心筋梗塞),ischemic_heart,虚血性心疾患（再掲）,Z68.txt|Z70.txt,IX,I20-I25,mortality,one_to_one,3大疾病の急性心筋梗塞相当。EASは死亡率を採用。
 cerebrovascular,脳血管疾患(脳卒中),cerebrovascular,脳血管疾患（再掲）,Z68.txt|Z70.txt,IX,I60-I69,initial_visit,one_to_one,脳内出血/脳梗塞/くも膜下出血含む。3大疾病。
 diabetes,糖尿病,diabetes,糖尿病（再掲）,Z68.txt|Z70.txt,IV,E10-E14,initial_visit,one_to_one,7大生活習慣病・8大疾病の構成要素。
 hypertensive,高血圧性疾患,hypertensive,高血圧性疾患（再掲）,Z68.txt|Z70.txt,IX,I10-I15,initial_visit,one_to_one,LDLH特約で weight=0.2 に配分(他より低い重み)。

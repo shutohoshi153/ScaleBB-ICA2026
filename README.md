@@ -4,7 +4,9 @@
 
 International Congress of Actuaries (ICA) 提出論文の**公開用ドラフト置き場**。
 
-**題目:** *Extending Scale BB from All-Cause to Cause-Specific Mortality: A Scenario Generator for Disease-Contingent Insurance under Economic-Value-Based Valuation (ICS/IFRS 17)*
+**題目:** *Capturing Long-Term Disease Trends through a Pandemic Shock: A Cause-Specific Extension of Scale BB Validated by Directional Accuracy*
+
+（2026-08-17 改題。旧題 *Extending Scale BB from All-Cause to Cause-Specific Mortality: A Scenario Generator for Disease-Contingent Insurance under Economic-Value-Based Valuation (ICS/IFRS 17)* から、発表カテゴリ「Pandemic Risk Modeling」に合わせて変更。アブストラクトも `CoAuthor_Share_20260711/01_paper/abstract_draft_v3_{en,ja}.md` の内容に差し替え済み。同日、本文の建付けを新題目に合わせる**案 A（最小整合）**を実施: §1.1/§1.3 の主軸を「パンデミック・ショックを跨ぐ疾病トレンド捕捉」に変更、§2 冒頭・§7/§8 の章題と冒頭段落を「解釈」「付帯的確認」に改稿、§10.5 新設、§11 の段落順を（点予測否定 → ショック跨ぎの方向性 → 付帯的確認）に整理、Keywords 更新、各章末の橋渡し文を修正。§2.3/§7.2/§7.4/§8 の本体（規制要件・実装対応表・BEL デモ）は未移動。構造再編（案 B）・内容追加（案 C）は未着手。）
 
 ## このディレクトリの位置づけ
 
@@ -26,16 +28,16 @@ International Congress of Actuaries (ICA) 提出論文の**公開用ドラフト
 
 | パス | 内容 | 状態 |
 |---|---|---|
-| `sections/01_introduction.md` | §1 序論（本文）。二つの転換（疾病率の構造変化・規制環境）→ 疾病リスク軸の空白 → 新規性 A/B → 三段の発見構造 | ドラフト初稿（2026-07-28） |
+| `sections/01_introduction.md` | §1 序論（本文）。パンデミック・ショック下の疾病トレンド捕捉という問い → 答えが意味を持つ実務環境（付帯的） → 新規性 A/B → 三段の発見構造 | ドラフト初稿（2026-07-28）、**2026-08-17 建付け改稿（案 A）** |
 | `sections/02_related_work_and_regulatory_requirements.md` | §2 先行研究と規制要件（本文） | ドラフト初稿（2026-07-28） |
 | `sections/03_data_and_methodology.md` | §3 データと手法（本文） | ドラフト初稿（2026-07-21） |
 | `sections/04_backtest_design.md` | §4 検証設計（本文） | ドラフト初稿（2026-07-22） |
 | `sections/05_results_point_forecast.md` | §5 点予測精度の結果（本文） | ドラフト初稿（2026-07-22） |
 | `sections/06_results_directional_accuracy.md` | §6 方向性的中率の発見（本文）。方向反転疾病の再キャリブレーション実験（`reproduction/backtest/make_calibration_recovery_figure.py`）を含む | ドラフト初稿（2026-07-28） |
-| `sections/07_repositioning_scenario_generator.md` | §7 シナリオ生成器への再定位（本文）。実装対応表・ESG 対比・二層適用（新規性 B） | ドラフト初稿（2026-07-28） |
-| `sections/08_financial_impact_demo.md` | §8 財務インパクトのデモ（本文）。BEL 感応度デモ（簡易 Python 版・ESR 実装仕様準拠、`ScaleBB/Research/scripts/bel_demo/`）の結果を反映 | ドラフト初稿（2026-07-28） |
+| `sections/07_repositioning_scenario_generator.md` | §7 解釈 — 方向性が検証された改善スケールは何をもたらすか（本文）。実装対応表・ESG 対比・二層適用（新規性 B） | ドラフト初稿（2026-07-28）、2026-08-17 章題・冒頭改稿 |
+| `sections/08_financial_impact_demo.md` | §8 実用性の付帯的確認 — 経済価値ベース評価下の財務インパクト（本文）。BEL 感応度デモ（簡易 Python 版・ESR 実装仕様準拠、`ScaleBB/Research/scripts/bel_demo/`）の結果を反映 | ドラフト初稿（2026-07-28） |
 | `sections/09_practical_implementation_guidelines.md` | §9 実務ガイドライン（本文）。疾病別キャリブレーション指針（表 9.1、§6.5 の二経路分担と整合）・導入負担 5 論拠＋段階的導入パス（FMS 実測値なし前提）・組み込み実績 | ドラフト初稿（2026-07-28） |
-| `sections/10_limitations_and_future_work.md` | §10 限界と今後の課題（本文）。代理性・長期検証可能性（蓄積待ちにしない枠組み）・キャリブレーション体系化・実務モデル再実行・確率論的拡張 | ドラフト初稿（2026-07-28） |
+| `sections/10_limitations_and_future_work.md` | §10 限界と今後の課題（本文）。代理性・長期検証可能性（蓄積待ちにしない枠組み）・キャリブレーション体系化・実務モデル再実行・**パンデミック自体のコホート効果の未識別（§10.5、2026-08-17 追加）**・確率論的拡張 | ドラフト初稿（2026-07-28） |
 | `sections/11_conclusion.md` | §11 結論（本文）。三段の結果構造・二層の貢献（新規性 A/B）の再掲 | ドラフト初稿（2026-07-28） |
 | `sections_en_b1/00_front_matter.md` | 表題・著者・Abstract・Keywords | **新規（2026-08-05）。著者名・所属は確定。Abstract はドラフト** |
 | `sections_en_b1/12_acknowledgment.md` | Acknowledgment（生成AI利用の開示・データ謝辞・免責。ピアレビュー予定はないため謝辞なし） | **新規（2026-08-05）。雛形、要書き換え** |
@@ -43,7 +45,7 @@ International Congress of Actuaries (ICA) 提出論文の**公開用ドラフト
 | `sections/figures/` | 本文掲載図（§3–§6 は `reproduction/backtest/make_paper_figures.py` ほか、図 8.1 は `ScaleBB/Research/scripts/bel_demo/aggregate_bel_results.py` で生成・収集） | 図 3.1–3.3, 4.1, 5.1–5.5, 6.1–6.3, 8.1（2026-07-28） |
 | `reproduction/` | §3–§5 の**再現パッケージ群**（分担説明は `reproduction/README.md`） | — |
 | `reproduction/backtest/` | 点予測精度 + 方向性的中率（§3.1/3.2/3.4・§5・§6）。自己完結・単体実行可 | 動作確認済み（2026-07-22） |
-| `reproduction/generational/` | APC世代別 予定率テーブル生成（§3.3 の APC 拡張の前向き実行系。詳細は `reproduction/generational/README.md`）。KDB CLI | 追跡検証済み（2026-07-15） |
+| `reproduction/generational/` | APC世代別 予定率テーブル生成（§3.3 の APC 拡張の前向き実行系。詳細は `reproduction/generational/README.md`）。EAS CLI | 追跡検証済み（2026-07-15） |
 | `fms_booster/` | §8 BEL 感応度デモの FMS Booster 再実行パッケージ（Tier 1 ケース A/B/C。§9.2 論拠 4・§10.4 対応。詳細は `fms_booster/README.md`。ベンダー提供のモデルソースは非同梱） | 入力生成・検証済み、FMS 実行待ち（2026-08-05） |
 
 ## ICA2026 公式ガイダンスへの適合状況（2026-08-05 時点）
@@ -83,8 +85,12 @@ International Congress of Actuaries (ICA) 提出論文の**公開用ドラフト
 2. **Abstract の確定**。著者は **Shuto Hoshi / Milliman の単著**で確定（2026-08-05）。これに伴い、本文・Acknowledgment の複数形表記（the authors）をすべて単数形に統一済（§1.2・§2.1・§9.3・§11・§12）。残るは Abstract が §1・§11 から起こしたドラフトのままで、ガイダンスの語数制限・体裁要件との照合が未実施であること。なお登録後に題目・アブストラクト・発表者を変更する場合は事務局への連絡が必要（ガイダンス上の期限は 7/31）
 
    **⚑ 公開リポジトリ側の要修正**: `CITATION.cff` と README の引用例が「Hoshi, S. et al.」となっているので、`et al.` を外すこと。あわせて、同 README の引用例が本学会を「32nd」と記載しているが、ICA 2026 東京は「**33rd**」が正しい（公式ガイダンスのヘッダー表記）。共著者を加える場合は、前付けへの並記・責任著者の明示・本文の単数形表記の見直し・`CITATION.cff` の更新をまとめて行うこと
-3. **生成AI利用の開示文を実態に合わせて確定**（使用ツール名と範囲）
+3. ~~**生成AI利用の開示文を実態に合わせて確定**（使用ツール名と範囲）~~ → **解決済（2026-08-17）**。Claude Code（Anthropic）・Cursor Composer（エディター Cursor）・Google Gemini・Grok の利用を明記。モデル名は記載しない
 4. ~~**再現パッケージを公開するかの判断**~~ → **解決済（2026-08-05）**。公開用リポジトリ https://github.com/shutohoshi153/scale-bb-d を用意済み（public、MIT / 図は CC BY 4.0、`DATA_SOURCES.md` ・`CITATION.cff` 同梱）。§4.5 の Availability に URL とライセンス区分を明記し、References にもエントリを追加した。本稿全体の `reproduction/...` ・`_scalebb_core/...` 参照はこのリポジトリを指すものとして成立する
+
+   **リポジトリの役割分担（重要）**: 2 つあるが目的が異なるので混同しないこと。
+   - `scale-bb-d` … **論文本体に付帯する追加情報（対外公開）**。§4.5 の Availability が指すのはこちら。**成果物のみ**を反映する
+   - `ScaleBB-ICA2026` … **共同研究者との情報共有用**。Booster-FMS の追加検証ケースなど、研究作業に関わる資料はこちらに格納する。論文からは参照しない
 5. **§3.3 APC 拡張の扱い**（付録に移すか、APC を含む DA を §6 に追加するか）
 6. ~~**§8.5 の丸め不整合**~~ → **解決済（2026-08-05）**。計算出力（`ScaleBB/Research/output/bel_demo/esr_life_risk_summary.csv`）を確認したところ、現在推計 327,987.72 ・MOCE 32,285.59 ・保険負債 360,273.31 で、**表の値はすべて正しく丸められていた**。前 2 者がともに切り上がる側に丸まるための見かけ上の 1 円差なので、値は変えず表の直後に注記を追加した（未丸め値を明示）。分散効果 −34% も −33.7% の丸めである旨を同じ注記に含めた
 7. ~~**残る冗長性の削減**~~ → **解決済（2026-08-05）**。(a) §7.5（導入負担の予告）は §9.2 と内容が重なるため節ごと削除し、要旨を §7.4 末尾に 2 文として吸収。旧 §7.6（二層の適用）を §7.5 に繰り上げ、§7 冒頭のロードマップと §10.1 の相互参照も修正。(b) 物語構造の再説明を、本来の置き場所である §1.3・§5.4・§6.4・§11 に集約。§4 末尾の橋渡し文は結果の先取りをやめて 1 文に、§5・§6 末尾の橋渡し文は直前の節との重複を取ってそれぞれ 1 文に、§6・§7 冒頭は前章結果の反復を削って圧縮した（各章末尾のイタリック橋渡しという体裁自体は維持）
@@ -108,8 +114,8 @@ International Congress of Actuaries (ICA) 提出論文の**公開用ドラフト
 # バックテスト（数分で output/ に全成果物を生成）
 cd reproduction/backtest && bash run_all.sh
 
-# 世代別予定率テーブル（KDB CLI。詳細は reproduction/generational/README.md）
-cd reproduction/generational/KDB && python -m experience_rate scalebb-apc-fit --use-preset ...
+# 世代別予定率テーブル（EAS CLI。詳細は reproduction/generational/README.md）
+cd reproduction/generational/EAS && python -m experience_rate scalebb-apc-fit --use-preset ...
 ```
 
 各パッケージの詳細・期待される主要数値・元スクリプトからの改変点は各 README を参照。
@@ -137,6 +143,6 @@ cd reproduction/generational/KDB && python -m experience_rate scalebb-apc-fit --
 §3 の各節は以下を典拠とする（清書元）:
 
 - データ・パネル仕様: `ScaleBB/BackTest_2015_2024/docs/report.md` §2
-- ScaleBB アルゴリズム: `ValidationTools/KDB/src/experience_rate/_scalebb_core/model.py`、`report.md` §3
+- ScaleBB アルゴリズム: `ValidationTools/EAS/src/experience_rate/_scalebb_core/model.py`、`report.md` §3
 - APC 拡張: `ScaleBB/Research/docs/methodology_apc_extension_20260422.md`
 - ベースライン・評価指標: `report.md` §3.3–3.4・§8.1

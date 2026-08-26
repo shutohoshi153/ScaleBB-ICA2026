@@ -1,8 +1,8 @@
-"""KDB 側の Scale BB 拡張モデル統合モジュール.
+"""EAS 側の Scale BB 拡張モデル統合モジュール.
 
-KDB 内蔵の ``_scalebb_core`` パッケージ (``model`` / ``apc_model`` /
+EAS 内蔵の ``_scalebb_core`` パッケージ (``model`` / ``apc_model`` /
 ``panels`` / ``disease`` / ``heatmap``) を直接 in-process 呼び出しし、
-fit / projection 結果を KDB の SQLite DB へロードして
+fit / projection 結果を EAS の SQLite DB へロードして
 ``analyze_benchmark`` 同様にクエリ可能にする。
 
 公開 API::

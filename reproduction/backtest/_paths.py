@@ -4,7 +4,7 @@
     本パッケージ (Paper_ICA2026/reproduction/) を、リポジトリの他ディレクトリに
     依存せず単体で実行できるようにするための唯一のパス定義モジュール。
     元スクリプトはリポジトリルートを ``Path(__file__).parents[2]`` で辿り、
-    ``KDB/src`` ・ ``ScaleBB_Research/data/raw`` ・ ``MedicalInsuranceProduct/`` を
+    ``EAS/src`` ・ ``ScaleBB_Research/data/raw`` ・ ``MedicalInsuranceProduct/`` を
     参照していたが、2026-07 のリポジトリ再編でこれらのパスは無効化された。
     本パッケージでは入力データ・アルゴリズムコアをすべて同梱し、ここで解決する。
 

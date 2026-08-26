@@ -16,12 +16,12 @@ ScaleBB (APC拡張) による**予定疾病発生率テーブル**の生成パ�
 ## 1. データ出所に関する重要な注記（誤解防止）
 
 - **予定発生率表の入力データは e-Stat 人口動態統計の疾病別死亡率**
-  （`KDB/data/processed/mortality_apc_panel.parquet`、死亡率を発生率のプロキシとして使用）です。
+  （`EAS/data/processed/mortality_apc_panel.parquet`、死亡率を発生率のプロキシとして使用）です。
 - **がん研究センター（国立がん研究センター）由来のデータ = 全国がん登録（NCR）罹患率**
-  （`KDB/data/RowData/cancer_incidenceNCR(2016-2023).xls`、出典: 国立がん研究センター
+  （`EAS/data/RowData/cancer_incidenceNCR(2016-2023).xls`、出典: 国立がん研究センター
   がん情報サービス「がん統計」（全国がん登録））は、
   予定率表の入力では**なく**、真の罹患率としての **最高品質（A-tier）ベンチマーク** に使われます
-  （`KDB/scripts/build_cancer_registry_panel.py` が発生率パネル化 → `population_incidence` に
+  （`EAS/scripts/build_cancer_registry_panel.py` が発生率パネル化 → `population_incidence` に
   `rate_type='registry'` として格納）。同梱している `.xls` は提供元からダウンロードした原本
   そのままであり、パネル化後の数値は本研究による加工物です（提供元は加工結果に責任を負いません）。
 - 死亡率ベース予定率とがん登録罹患率ベースの乖離定量化は、仕様書
@@ -37,11 +37,11 @@ ScaleBB (APC拡張) による**予定疾病発生率テーブル**の生成パ�
 
 | パス | 内容 |
 | --- | --- |
-| `KDB/` | 実行環境（自己完結の SQLite + Python アプリのコピー）。スクリプト・アルゴリズムコア・設定・入力データを含む |
-| `KDB/scripts/build_cancer_registry_panel.py` | **がん登録（NCR）→ 発生率パネル** 変換スクリプト |
-| `KDB/data/lifetable/seimeihyo960718.xlsx` | 標準生命表（出典: 公益社団法人日本アクチュアリー会「標準生命表1996 / 2007 / 2018」の 7 系統を単一ブックに束ねたもの）。入力データの妥当性検証用（§4.3） |
-| `KDB/src/experience_rate/_scalebb_core/` | ScaleBB / APC アルゴリズムコア（2D Whittaker-Henderson、コホート罰則、世代投影） |
-| `KDB/config.yaml` | パラメータプリセット（現在は **20歳始（age20）版** の設定状態） |
+| `EAS/` | 実行環境（自己完結の SQLite + Python アプリのコピー）。スクリプト・アルゴリズムコア・設定・入力データを含む |
+| `EAS/scripts/build_cancer_registry_panel.py` | **がん登録（NCR）→ 発生率パネル** 変換スクリプト |
+| `EAS/data/lifetable/seimeihyo960718.xlsx` | 標準生命表（出典: 公益社団法人日本アクチュアリー会「標準生命表1996 / 2007 / 2018」の 7 系統を単一ブックに束ねたもの）。入力データの妥当性検証用（§4.3） |
+| `EAS/src/experience_rate/_scalebb_core/` | ScaleBB / APC アルゴリズムコア（2D Whittaker-Henderson、コホート罰則、世代投影） |
+| `EAS/config.yaml` | パラメータプリセット（現在は **20歳始（age20）版** の設定状態） |
 | `docs/apc_predicted_rate_tables_by_sex_20260423.md` | **仕様・工程書**: 目的、入力、パイプライン全体図、全再現コマンド、結果サマリ |
 | `docs/age20_pipeline_migration_20260423.md` | 20歳始拡張の経緯と設定変更 |
 | `reference_output/` | **追跡検証用の基準出力**（研究側で生成済みの現行成果物のスナップショット） |
@@ -50,13 +50,13 @@ ScaleBB (APC拡張) による**予定疾病発生率テーブル**の生成パ�
 | `reference_output/predicted_rate_tables/` | 従来AP版（比較用） |
 | `reference_output/scalebb_apc_*.parquet ほか` | fit / projection の中間成果物 |
 
-リポジトリ原本: `KDB` は `ICA/ValidationTools/KDB/`、仕様書は `ICA/ScaleBB/Research/docs/`。
+リポジトリ原本: `EAS` は `ICA/ValidationTools/EAS/`、仕様書は `ICA/ScaleBB/Research/docs/`。
 容量削減のため e-Stat 生データ（`estat_api/`, `estat_processed/`, 約235MB）は同梱していません
-（パネル類は構築済みのものを `KDB/data/processed/` に同梱）。
+（パネル類は構築済みのものを `EAS/data/processed/` に同梱）。
 
 > **経験率（A/E）分析機能の除外について**
 > 本研究では実績の保有（In-Force）・異動（Movement）・請求データを一切使用せず、
-> 経験率（A/E）分析も利用しません。そのため `KDB` 原本が備える以下の機能は
+> 経験率（A/E）分析も利用しません。そのため `EAS` 原本が備える以下の機能は
 > **本配布物から除外**しています。同梱しているのは人口統計（e-Stat / 全国がん登録）
 > のみを入力とする経路です。
 >
@@ -66,14 +66,14 @@ ScaleBB (APC拡張) による**予定疾病発生率テーブル**の生成パ�
 > - Web UI / REST API（`serve`、FastAPI 一式）
 > - サンプル契約データ生成（`generate_medical_sample.py` / `generate_lapse_sample.py`）
 >
-> 原本の該当機能を参照したい場合は `ICA/ValidationTools/KDB/` を参照してください。
+> 原本の該当機能を参照したい場合は `ICA/ValidationTools/EAS/` を参照してください。
 
 ## 3. セットアップ
 
-Python 3.11+ を想定。すべて `KDB/` ディレクトリ直下で実行します。
+Python 3.11+ を想定。すべて `EAS/` ディレクトリ直下で実行します。
 
 ```bash
-cd Paper_ICA2026/reproduction/generational/KDB
+cd Paper_ICA2026/reproduction/generational/EAS
 python -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
 export PYTHONPATH=src
@@ -83,7 +83,7 @@ python -m experience_rate init --drop   # SQLite スキーマ初期化
 
 > 仕様書内のコマンド例は PowerShell 表記（`` ` `` 改行、`$env:PYTHONPATH`）かつ
 > 旧ディレクトリ構成（`../data/processed/...`）です。本環境では bash +
-> KDB 内相対パス（`data/processed/...`）に読み替えてください（下記が読み替え済み手順）。
+> EAS 内相対パス（`data/processed/...`）に読み替えてください（下記が読み替え済み手順）。
 
 ## 4. 再現手順
 
@@ -169,8 +169,8 @@ diff data/processed/predicted_rate_repro/predicted_rate_cancer_male_issue2026_ia
 scalebb-apc-project → scalebb-gen-table` を実行し、`predicted_rate_cancer_male_issue2026_ia20.csv`
 を基準出力と比較。**全46行が有効数字15桁レベルで一致**（相対差 ~1e-15、浮動小数点演算順序に
 起因する最終桁のみの差）を確認しました。この検証実行の生成物
-（`KDB/experience_rate.db`、`KDB/data/processed/scalebb_apc_fit_male.*` /
-`scalebb_apc_projection_male.*`、`KDB/data/processed/predicted_rate_verify/`）は
+（`EAS/experience_rate.db`、`EAS/data/processed/scalebb_apc_fit_male.*` /
+`scalebb_apc_projection_male.*`、`EAS/data/processed/predicted_rate_verify/`）は
 そのまま残置しています。ゼロから再実行する場合は `init --drop` で DB を作り直してください。
 
 そのほかの検証手段:
@@ -186,5 +186,5 @@ scalebb-apc-project → scalebb-gen-table` を実行し、`predicted_rate_cancer
 | パイプラインの目的・入力・全体図・パラメータ・結果 | `docs/apc_predicted_rate_tables_by_sex_20260423.md` |
 | 20歳始拡張の動機と設定差分 | `docs/age20_pipeline_migration_20260423.md` |
 | 数理的定式化（APC・識別性） | `../../../ScaleBB/Research/docs/methodology_apc_extension_20260422.md`（論文 §3.3 に対応） |
-| CLI 全般・DB スキーマ | `KDB/README.md`、`KDB/docs/Scale_BB機能.md` |
-| NCR パネル化の入出力仕様 | `KDB/scripts/build_cancer_registry_panel.py` 冒頭 docstring |
+| CLI 全般・DB スキーマ | `EAS/README.md`、`EAS/docs/Scale_BB機能.md` |
+| NCR パネル化の入出力仕様 | `EAS/scripts/build_cancer_registry_panel.py` 冒頭 docstring |

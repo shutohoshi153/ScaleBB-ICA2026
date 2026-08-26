@@ -2,11 +2,13 @@
 
 # Paper_ICA2026 — Public Paper Manuscript
 
-*English translation of [README.md](README.md) (as of 2026-08-05). If the versions disagree, the Japanese version is authoritative.*
+*English translation of [README.md](README.md) (as of 2026-08-27). If the versions disagree, the Japanese version is authoritative.*
 
 **Public draft repository** for a paper to be submitted to the International Congress of Actuaries (ICA).
 
-**Title:** *Extending Scale BB from All-Cause to Cause-Specific Mortality: A Scenario Generator for Disease-Contingent Insurance under Economic-Value-Based Valuation (ICS/IFRS 17)*
+**Title:** *Capturing Long-Term Disease Trends through a Pandemic Shock: A Cause-Specific Extension of Scale BB Validated by Directional Accuracy*
+
+(Retitled on 2026-08-17 from *Extending Scale BB from All-Cause to Cause-Specific Mortality: A Scenario Generator for Disease-Contingent Insurance under Economic-Value-Based Valuation (ICS/IFRS 17)* to match the presentation category "Pandemic Risk Modeling". The Abstract was replaced with `CoAuthor_Share_20260711/01_paper/abstract_draft_v3_{en,ja}.md`. On the same day the text was realigned to the new title (option A, minimal alignment): §1.1/§1.3 now centre on capturing disease trends through a pandemic shock; the opening of §2 and the headings and opening paragraphs of §7/§8 were reworded as "interpretation" and "supplementary check"; §10.5 was added; the paragraph order of §11 was reorganised (rejection of point forecasts → direction through the shock → supplementary check); Keywords updated; the bridging sentences at the end of each chapter revised. The bodies of §2.3/§7.2/§7.4/§8 (regulatory requirements, implementation table, BEL demo) were not moved. Structural reorganisation (option B) and content additions (option C) have not been started.)
 
 ## Role of this directory
 
@@ -28,16 +30,16 @@ This repository is maintained bilingually in Japanese and English.
 
 | Path | Contents | Status |
 |---|---|---|
-| `sections/01_introduction.md` | §1 Introduction (main text). Two shifts (structural change in disease rates; the regulatory environment) → the gap along the disease-risk axis → novelties A/B → the three-stage structure of findings | First draft (2026-07-28) |
+| `sections/01_introduction.md` | §1 Introduction (main text). The question of capturing disease trends under a pandemic shock → the practical environment in which the answer matters (supplementary) → novelties A/B → the three-stage structure of findings | First draft (2026-07-28), **realigned 2026-08-17 (option A)** |
 | `sections/02_related_work_and_regulatory_requirements.md` | §2 Related work and regulatory requirements (main text) | First draft (2026-07-28) |
 | `sections/03_data_and_methodology.md` | §3 Data and methodology (main text) | First draft (2026-07-21) |
 | `sections/04_backtest_design.md` | §4 Backtest design (main text) | First draft (2026-07-22) |
 | `sections/05_results_point_forecast.md` | §5 Results on point-forecast accuracy (main text) | First draft (2026-07-22) |
 | `sections/06_results_directional_accuracy.md` | §6 Findings on directional accuracy (main text). Includes the recalibration experiment for direction-reversing diseases (`reproduction/backtest/make_calibration_recovery_figure.py`) | First draft (2026-07-28) |
-| `sections/07_repositioning_scenario_generator.md` | §7 Repositioning as a scenario generator (main text). Implementation correspondence table, comparison with ESGs, and the two-layer application (novelty B) | First draft (2026-07-28) |
-| `sections/08_financial_impact_demo.md` | §8 Financial impact demonstration (main text). Reflects the results of the BEL sensitivity demo (simplified Python version, conforming to the ESR implementation specification, `ScaleBB/Research/scripts/bel_demo/`) | First draft (2026-07-28) |
+| `sections/07_repositioning_scenario_generator.md` | §7 Interpretation — what a direction-validated improvement scale delivers (main text). Implementation correspondence table, comparison with ESGs, and the two-layer application (novelty B) | First draft (2026-07-28), heading and opening revised 2026-08-17 |
+| `sections/08_financial_impact_demo.md` | §8 Supplementary check of practical usefulness — financial impact under economic-value-based valuation (main text). Reflects the results of the BEL sensitivity demo (simplified Python version, conforming to the ESR implementation specification, `ScaleBB/Research/scripts/bel_demo/`) | First draft (2026-07-28) |
 | `sections/09_practical_implementation_guidelines.md` | §9 Practical implementation guidelines (main text). Disease-specific calibration guidance (Table 9.1, consistent with the two-path division of §6.5), five arguments on adoption burden plus a phased adoption path (assuming no observed FMS values), and adoption track record | First draft (2026-07-28) |
-| `sections/10_limitations_and_future_work.md` | §10 Limitations and future work (main text). Proxy validity, long-term verifiability (a framework that does not wait for data accumulation), systematization of calibration, re-running production models, and stochastic extensions | First draft (2026-07-28) |
+| `sections/10_limitations_and_future_work.md` | §10 Limitations and future work (main text). Proxy validity, long-term verifiability (a framework that does not wait for data accumulation), systematization of calibration, re-running production models, **the not-yet-identifiable cohort effects of the pandemic itself (§10.5, added 2026-08-17)**, and stochastic extensions | First draft (2026-07-28) |
 | `sections/11_conclusion.md` | §11 Conclusion (main text). Restates the three-stage structure of results and the two-layer contribution (novelties A/B) | First draft (2026-07-28) |
 | `sections_en_b1/00_front_matter.md` | Title, authors, Abstract, Keywords | **New (2026-08-05). Author name and affiliation finalized; the Abstract is a draft** |
 | `sections_en_b1/12_acknowledgment.md` | Acknowledgment (disclosure of generative-AI use, data acknowledgments, disclaimer; no peer-review acknowledgment since no peer review is planned) | **New (2026-08-05). Template — needs rewriting** |
@@ -45,7 +47,7 @@ This repository is maintained bilingually in Japanese and English.
 | `sections/figures/` | Figures included in the main text (§3–§6 generated and collected by `reproduction/backtest/make_paper_figures.py` and others; Figure 8.1 by `ScaleBB/Research/scripts/bel_demo/aggregate_bel_results.py`) | Figures 3.1–3.3, 4.1, 5.1–5.5, 6.1–6.3, 8.1 (2026-07-28) |
 | `reproduction/` | **Reproduction packages** for §3–§5 (division of roles explained in `reproduction/README.md`) | — |
 | `reproduction/backtest/` | Point-forecast accuracy + directional accuracy (§3.1/3.2/3.4, §5, §6). Self-contained; runnable standalone | Verified working (2026-07-22) |
-| `reproduction/generational/` | Generation of APC generational assumed-rate tables (the forward-running pipeline for the APC extension of §3.3; details in `reproduction/generational/README.md`). KDB CLI | Trace-verified (2026-07-15) |
+| `reproduction/generational/` | Generation of APC generational assumed-rate tables (the forward-running pipeline for the APC extension of §3.3; details in `reproduction/generational/README.md`). EAS CLI | Trace-verified (2026-07-15) |
 | `fms_booster/` | FMS Booster re-run package for the §8 BEL sensitivity demo (Tier 1 cases A/B/C; supports §9.2 argument 4 and §10.4; details in `fms_booster/README.en.md`; the vendor-supplied model source is not bundled) | Inputs generated and verified; awaiting the FMS run (2026-08-05) |
 
 ## Compliance with the official ICA 2026 guidance (as of 2026-08-05)
@@ -85,8 +87,13 @@ Grep for the `<!-- TODO(著者確認) -->` (author-check TODO) comments in each 
 2. **Finalize the Abstract.** Authorship is now settled as a **single-author paper by Shuto Hoshi / Milliman** (2026-08-05). Accordingly, all plural references ("the authors") in the main text and the Acknowledgment have been unified to the singular (§1.2, §2.1, §9.3, §11, §12). What remains: the Abstract is still the draft derived from §1 and §11, and has not been checked against the guidance's word-count and formatting requirements. Note that changing the title, abstract, or presenter after registration requires notifying the secretariat (the guidance deadline was 7/31)
 
    **⚑ Fixes needed on the public repository side**: the citation examples in `CITATION.cff` and the README read "Hoshi, S. et al." — drop the `et al.`. Also, the README's citation example calls this congress the "32nd", but ICA 2026 Tokyo is correctly the "**33rd**" (per the header of the official guidance). If co-authors are added, handle everything together: adding them to the front matter, designating the corresponding author, revisiting the singular wording in the main text, and updating `CITATION.cff`
-3. **Finalize the generative-AI disclosure statement to match actual usage** (tool names and scope)
+3. ~~**Finalize the generative-AI disclosure statement to match actual usage** (tool names and scope)~~ → **Resolved (2026-08-17).** Claude Code (Anthropic), Cursor Composer (the Cursor editor), Google Gemini and Grok are named; model names are not stated
 4. ~~**Decision on whether to publish the reproduction package**~~ → **Resolved (2026-08-05).** The public repository https://github.com/shutohoshi153/scale-bb-d is ready (public; MIT, figures CC BY 4.0; `DATA_SOURCES.md` and `CITATION.cff` bundled). The Availability statement in §4.5 now gives the URL and license split, and a References entry was added. All `reproduction/...` and `_scalebb_core/...` references throughout the paper resolve against this repository
+
+   **Division of roles between the two repositories (important)**: they serve different purposes — do not confuse them.
+   - `scale-bb-d` … **supplementary material attached to the paper itself (public)**. This is what the Availability statement in §4.5 points to. Only **deliverables** are mirrored there.
+   - `ScaleBB-ICA2026` … **for sharing with co-researchers**. Working material for the research — e.g. the additional Booster-FMS validation cases — goes here. The paper does not reference it.
+
 5. **Treatment of the §3.3 APC extension** (move it to an appendix, or add APC-inclusive DA results to §6)
 6. ~~**The §8.5 rounding inconsistency**~~ → **Resolved (2026-08-05).** Checking the computation output (`ScaleBB/Research/output/bel_demo/esr_life_risk_summary.csv`) gave current estimate 327,987.72, MOCE 32,285.59, insurance liability 360,273.31 — **every value in the table was correctly rounded**. The apparent 1-yen difference arises because the first two both round upward, so the values were left unchanged and a note was added right after the table (stating the unrounded values). The same note records that the diversification effect −34% is a rounding of −33.7%
 7. ~~**Remaining redundancy reduction**~~ → **Resolved (2026-08-05).** (a) §7.5 (the preview of adoption burden) overlapped with §9.2, so the whole subsection was deleted and its gist absorbed as two sentences at the end of §7.4; former §7.6 (two-layer application) was promoted to §7.5, and the roadmap at the top of §7 and the cross-reference in §10.1 were fixed. (b) Re-explanations of the narrative structure were consolidated into their proper homes: §1.3, §5.4, §6.4, and §11. The bridge passage at the end of §4 no longer pre-announces results and is down to one sentence; the bridges at the end of §5 and §6 each lost their overlap with the preceding subsection and are one sentence; the openings of §6 and §7 were compressed by removing repetition of the previous chapter's results (the italic end-of-chapter bridge format itself is retained)
@@ -110,8 +117,8 @@ In `Paper_ICA2026_draft_EN.pdf`, the §6.4 heading and opening sentence and the 
 # Backtest (generates all outputs in output/ within a few minutes)
 cd reproduction/backtest && bash run_all.sh
 
-# Generational assumed-rate tables (KDB CLI; details in reproduction/generational/README.md)
-cd reproduction/generational/KDB && python -m experience_rate scalebb-apc-fit --use-preset ...
+# Generational assumed-rate tables (EAS CLI; details in reproduction/generational/README.md)
+cd reproduction/generational/EAS && python -m experience_rate scalebb-apc-fit --use-preset ...
 ```
 
 For details of each package, the expected key figures, and the modifications from the original scripts, see each README.
@@ -139,6 +146,6 @@ The repository license does not extend to the third-party data above. See `DATA_
 Each subsection of §3 is based on the following (source documents for the clean copy):
 
 - Data and panel specification: `ScaleBB/BackTest_2015_2024/docs/report.md` §2
-- ScaleBB algorithm: `ValidationTools/KDB/src/experience_rate/_scalebb_core/model.py`, `report.md` §3
+- ScaleBB algorithm: `ValidationTools/EAS/src/experience_rate/_scalebb_core/model.py`, `report.md` §3
 - APC extension: `ScaleBB/Research/docs/methodology_apc_extension_20260422.md`
 - Baselines and evaluation metrics: `report.md` §3.3–3.4, §8.1

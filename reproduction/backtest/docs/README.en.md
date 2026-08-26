@@ -17,4 +17,4 @@ Design documents (role, inputs/outputs, processing flow, function specifications
 | `make_calibration_recovery_figure.py` | [make_calibration_recovery_figure.en.md](make_calibration_recovery_figure.en.md) | §6.5 (fig. 6.3) |
 | `make_paper_figures.py` | [make_paper_figures.en.md](make_paper_figures.en.md) | §3/§4 explanatory figures, §5/§6 result figures |
 
-Each design document has a Japanese original (`<name>.md`). For the implementation of `vendor/experience_rate/_scalebb_core/`, see the KDB-side documents (`設計書.md` / `design_document.en.md`).
+Each design document has a Japanese original (`<name>.md`). For the implementation of `vendor/experience_rate/_scalebb_core/`, see the EAS-side documents (`設計書.md` / `design_document.en.md`).

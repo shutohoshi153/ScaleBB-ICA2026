@@ -13,7 +13,7 @@
 > distribution. Accordingly, this document describes **only the pipeline that
 > builds the disease incidence rate panel from population statistics**.
 > For the original document including the excluded parts, see
-> `ICA/ValidationTools/KDB/docs/設計書.md`.
+> `ICA/ValidationTools/EAS/docs/設計書.md`.
 
 ## 1. Purpose and Scope
 

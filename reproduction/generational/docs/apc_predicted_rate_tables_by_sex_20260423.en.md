@@ -29,7 +29,7 @@
 ## 1. Purpose
 
 This report summarizes the process and results of integrating the **APC-extended
-Scale BB** model implemented in `scripts/scale_bb_apc_model.py` into the KDB
+Scale BB** model implemented in `scripts/scale_bb_apc_model.py` into the EAS
 pipeline and generating **sex-specific** expected disease incidence rate tables
 (1D `[age] per (sex, disease, issue_year)`).
 
@@ -118,7 +118,7 @@ gives CLI arguments precedence).
 ### 4.2 Male pipeline
 
 ```bash
-# Add src to PYTHONPATH (run from directly inside KDB)
+# Add src to PYTHONPATH (run from directly inside EAS)
 $env:PYTHONPATH = "src"; $env:PYTHONIOENCODING = "utf-8"
 
 # ① APC fit (male, 3 diseases)
@@ -391,8 +391,8 @@ Using `scalebb_presets` in `config.yaml` automates the following.
 
 - [APC extension methodology](methodology_apc_extension_20260422.md) — Mathematical formulation and identifiability
 - [Comparative validation against the traditional method](validation_scalebb_vs_traditional_20260422.md) — AP version vs. traditional methods
-- `KDB/README.md` — General CLI reference
-- `KDB/docs/Scale_BB機能.md` — DB schema details
+- `EAS/README.md` — General CLI reference
+- `EAS/docs/Scale_BB機能.md` — DB schema details
 
 ---
 
@@ -560,6 +560,6 @@ projection.
    only one year of data is available. Incorporating 2025-2029 data will
    stabilize the γ(c) estimates
 3. **Comparison with disease incidence rates**: Using
-   `KDB/data/RowData/cancer_incidenceNCR(2016-2023).xls` (cancer registry data)
+   `EAS/data/RowData/cancer_incidenceNCR(2016-2023).xls` (cancer registry data)
    in parallel, a separate extension is being considered to quantify the gap in
    assumed rates between the **mortality basis** and the **incidence basis**

@@ -40,7 +40,7 @@ data/disease_estat_mapping.csv ─┴─► [1] build_panel.py
 
 - `RAW_VITAL_CSV`（5-15 表の生 CSV）、`DISEASE_MAPPING`、`PANEL`（`build_panel.py` の出力 = 後段の入力）、`OUTPUT_DIR` を定義する。
 - import された時点で `vendor/` を `sys.path` に挿入する副作用を持ち、これにより各スクリプトの `from experience_rate._scalebb_core.model import ...` が同梱コアに解決される。
-- 元スクリプトはリポジトリルート相対で `KDB/src` 等を参照していたが、その差し替え箇所を本モジュール 1 か所に閉じ込めている（各スクリプト側の改変点には `# [REPRO]` マーカー）。
+- 元スクリプトはリポジトリルート相対で `EAS/src` 等を参照していたが、その差し替え箇所を本モジュール 1 か所に閉じ込めている（各スクリプト側の改変点には `# [REPRO]` マーカー）。
 
 ## build_panel.py — [1] 5-15 表 → 疾病パネル（§3.1）
 
@@ -65,7 +65,7 @@ CLI 引数: `--train-cutoff`（既定 2014）、`--validation-end`（既定 2024
 処理内容:
 
 1. **行列化** — `build_matrix()` が対象疾病・性別・年齢 20–89 歳・cutoff 年以前のデータを「年齢×年」の率行列にピボットする。
-2. **fit/project** — `ScaleBBConfig`（ハイパーパラメータは KDB 既定と同一: 長期改善率 L=+1%、収束年 P=2035、λ_row=λ_col=40、2階差分、90歳以降テーパー）で `fit_scale_bb()` → `project_scale_bb()` を呼ぶ。
+2. **fit/project** — `ScaleBBConfig`（ハイパーパラメータは EAS 既定と同一: 長期改善率 L=+1%、収束年 P=2035、λ_row=λ_col=40、2階差分、90歳以降テーパー）で `fit_scale_bb()` → `project_scale_bb()` を呼ぶ。
 3. **fit テーブル** — 観測値（`observed_train`）・平滑化値（`smoothed`）・射影値（`projected`）を kind 列で区別したロング形式 `tables/fit_long.csv` に落とす。
 4. **検証テーブル** — 検証年の実績と射影を突き合わせ、`error`（予測−実績）、`rel_error`、`abs_rel_error` を計算して `tables/validation_long.csv` に出力する。実績が 0 のセルは相対誤差を NaN とする。
 5. **集計** — `summarize()` が疾病×性別ごとの MAPE（実績>0 のセルの `abs_rel_error` 平均×100）、RMSE、bias（`error` 平均）、平均相対 bias を `tables/validation_summary.csv` に、`summarize_per_year()` が年次内訳を `tables/validation_by_year.csv` に出力する。
@@ -127,4 +127,4 @@ cutoff=2014 で方向をほぼ外す方向反転疾病 **liver / hypertensive**�
 
 ## vendor/experience_rate/_scalebb_core/ — 同梱アルゴリズムコア
 
-KDB（`ValidationTools/KDB/src/experience_rate/_scalebb_core/`）からの**無改変コピー**。本パッケージのスクリプトが直接呼ぶのは `model.py` の `ScaleBBConfig` / `fit_scale_bb` / `project_scale_bb`（§3.2、式 3.1–3.6）のみ。`apc_model.py`（APC 拡張、§3.3）ほかは参照用に同梱されている。コアの実装解説は KDB 側ドキュメント（`設計書.md` / `design_document.en.md`）を参照。
+EAS（`ValidationTools/EAS/src/experience_rate/_scalebb_core/`）からの**無改変コピー**。本パッケージのスクリプトが直接呼ぶのは `model.py` の `ScaleBBConfig` / `fit_scale_bb` / `project_scale_bb`（§3.2、式 3.1–3.6）のみ。`apc_model.py`（APC 拡張、§3.3）ほかは参照用に同梱されている。コアの実装解説は EAS 側ドキュメント（`設計書.md` / `design_document.en.md`）を参照。

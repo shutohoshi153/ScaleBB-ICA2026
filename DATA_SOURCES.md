@@ -25,13 +25,13 @@ subject to the terms of its provider.
 
 | 項目 | 内容 |
 | --- | --- |
-| 該当ファイル | `reproduction/generational/KDB/data/RowData/cancer_incidenceNCR(2016-2023).xls` |
+| 該当ファイル | `reproduction/generational/EAS/data/RowData/cancer_incidenceNCR(2016-2023).xls` |
 | 状態 | 提供元からダウンロードした**原本のまま**（改変なし） |
 | 用途 | 真の罹患率としての A-tier ベンチマーク（§3.3・generational README §1） |
 | 利用条件 | 出典明記により転載可。事前申請は不要。改変のない原文の状態での利用が条件 |
 | 提供元の窓口 | https://ganjoho.jp/aboutus/attention/copyright.html |
 
-**派生物について:** 本パッケージの `reproduction/generational/KDB/scripts/build_cancer_registry_panel.py`
+**派生物について:** 本パッケージの `reproduction/generational/EAS/scripts/build_cancer_registry_panel.py`
 は、上記原本を年齢階級・性別のパネル形式へ変換して `data/processed/incidence_panel.csv`
 （`rate_type='registry'` の行）を生成する。この変換および変換後の数値は本研究の著者による
 ものであり、国立がん研究センターはその内容について責任を負わない。原本の数値は上記 `.xls`
@@ -51,7 +51,7 @@ Center is not responsible for the processed figures.
 
 | 項目 | 内容 |
 | --- | --- |
-| 該当ファイル | `reproduction/generational/KDB/data/lifetable/seimeihyo960718.xlsx` |
+| 該当ファイル | `reproduction/generational/EAS/data/lifetable/seimeihyo960718.xlsx` |
 | 収録内容 | 生保標準生命表 1996（死亡保険用・年金開始後用）、生保標準生命表 2007（死亡保険用・年金開始後用）、第三分野標準生命表 2007、生保標準生命表 2018（死亡保険用）、第三分野標準生命表 2018 の 7 系統 |
 | 加工前の原データ | 上記 7 系統の標準生命表（日本アクチュアリー会公表）。同梱ファイルは、これら公表値を検証スクリプトが読める単一ブックに束ねたものである |
 | 用途 | 入力死亡率データの妥当性検証のみ（generational README §4.3）。予定率表の生成経路には使用しない |
@@ -67,7 +67,7 @@ Center is not responsible for the processed figures.
 | 項目 | 内容 |
 | --- | --- |
 | 該当ファイル | `reproduction/backtest/data/raw/5-15_死因_性_5歳階級_年次_死亡数率__0003411659.csv`（統計表 ID 0003411659、死因・性・5歳階級別 死亡数および死亡率、1950–2024） |
-| 派生ファイル | `reproduction/backtest/data/prebuilt_disease_panel_mortality.csv`、`reproduction/generational/KDB/data/processed/mortality_apc_panel.*`、`incidence_panel.csv` の `rate_type='mortality'` 行 |
+| 派生ファイル | `reproduction/backtest/data/prebuilt_disease_panel_mortality.csv`、`reproduction/generational/EAS/data/processed/mortality_apc_panel.*`、`incidence_panel.csv` の `rate_type='mortality'` 行 |
 | 用途 | 本研究の主入力（死因別死亡率）。§3.1–§3.4 の全パイプライン |
 | 利用条件 | 政府標準利用規約（第2.0版）に基づき、出典明示のうえ複製・翻案・商用利用が可能 |
 
@@ -79,7 +79,7 @@ Center is not responsible for the processed figures.
 
 | 項目 | 内容 |
 | --- | --- |
-| 派生ファイル | `reproduction/generational/KDB/data/processed/incidence_panel.csv` の `rate_type='initial_visit'` / `'discharge'` 行、`los_panel.csv`（各行の `source_table` 列に元統計表 ID を保持） |
+| 派生ファイル | `reproduction/generational/EAS/data/processed/incidence_panel.csv` の `rate_type='initial_visit'` / `'discharge'` 行、`los_panel.csv`（各行の `source_table` 列に元統計表 ID を保持） |
 | 用途 | 受療率・平均在院日数に基づく発生率プロキシ（B/C-tier 参照系列） |
 | 利用条件 | 政府標準利用規約（第2.0版）に基づき、出典明示のうえ複製・翻案・商用利用が可能 |
 | 備考 | 容量削減のため e-Stat 生データ本体は同梱していない（構築済みパネルのみを同梱） |

@@ -1,7 +1,7 @@
 """ScaleBB backtest: fit on data ≤ TRAIN_CUTOFF, project & validate forward.
 
 Reads the panel produced by build_panel.py and runs the vendored Scale BB core
-(KDB/src/experience_rate/_scalebb_core/model.py) per (disease, sex).
+(EAS/src/experience_rate/_scalebb_core/model.py) per (disease, sex).
 
 CLI args (all optional, defaults match the original 2014/2024 setup):
   --train-cutoff INT     last year used for training (default 2014)
@@ -27,7 +27,7 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
-# [REPRO] パス・vendorコアは自己完結パス層に集約 (元: ROOT=parents[2], KDB/src を sys.path 追加)
+# [REPRO] パス・vendorコアは自己完結パス層に集約 (元: ROOT=parents[2], EAS/src を sys.path 追加)
 import _paths
 
 from experience_rate._scalebb_core.model import (  # noqa: E402
@@ -45,7 +45,7 @@ VALIDATION_YEARS: list[int] = list(range(2015, 2025))
 OUT_TABLES: Path = _paths.OUTPUT_DIR / "tables"
 OUT_FIGS: Path = _paths.OUTPUT_DIR / "figures"
 
-# ScaleBB hyperparameters (mirrors KDB defaults in config.yaml > scalebb_presets)
+# ScaleBB hyperparameters (mirrors EAS defaults in config.yaml > scalebb_presets)
 SCALE_BB_CONFIG = dict(
     long_term_rate=0.01,
     convergence_year=2035,

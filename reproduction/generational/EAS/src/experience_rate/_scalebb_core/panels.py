@@ -1,6 +1,6 @@
 """パネル CSV/parquet → (ages, years, rate_matrix) ローダ.
 
-`KDB/data/processed/` 配下の tidy パネル (mortality_apc_panel /
+`EAS/data/processed/` 配下の tidy パネル (mortality_apc_panel /
 age_period_panel) から、Scale BB / APC モデル入力用の (ages, years,
 rate_matrix) を組み立てる。
 
@@ -9,7 +9,7 @@ rate_matrix) を組み立てる。
 ``load_age_period_matrix`` をパッケージ内に取り込んだもの。
 
 PANEL_DIR は ``experience_rate.db.PROJECT_ROOT / "data" / "processed"`` に
-解決され、KDB のディレクトリ配置に依存する。
+解決され、EAS のディレクトリ配置に依存する。
 """
 from __future__ import annotations
 

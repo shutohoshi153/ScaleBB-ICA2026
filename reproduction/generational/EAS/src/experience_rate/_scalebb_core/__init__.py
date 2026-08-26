@@ -1,7 +1,7 @@
-"""KDB 内蔵の Scale BB 拡張モデル・アルゴリズムコア.
+"""EAS 内蔵の Scale BB 拡張モデル・アルゴリズムコア.
 
-`ScaleBB_Research/scripts/research/` の研究実装を KDB 配下に取り込み、
-KDB を独立した経験率分析システムとして動作させるためのパッケージ。
+`ScaleBB_Research/scripts/research/` の研究実装を EAS 配下に取り込み、
+EAS を独立した経験率分析システムとして動作させるためのパッケージ。
 
 公開モジュール::
 

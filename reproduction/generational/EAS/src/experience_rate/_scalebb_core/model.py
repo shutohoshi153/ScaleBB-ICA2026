@@ -6,7 +6,7 @@ SOA (2012) の *Mortality Improvement Scale BB* 思想を疾病発生率に応�
 
     scripts/scale_bb_disease.py             ... 研究用 CLI (fit + project)
     scripts/visualize_scale_bb_heatmaps.py  ... 研究用 可視化 CLI
-    KDB/src/experience_rate/scalebb.py      ... KDB 側ラッパ (DB ロード含む)
+    EAS/src/experience_rate/scalebb.py      ... EAS 側ラッパ (DB ロード含む)
 
 原論文 Section 5.2 Phase 1 のアウトラインに準拠する::
 

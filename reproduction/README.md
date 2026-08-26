@@ -17,7 +17,7 @@ reproduction/
 | パッケージ | 再現対象 | 実行系 | 入力 | 主な出力 |
 |---|---|---|---|---|
 | **`backtest/`** | バックテスト：3 cutoff × ScaleBB × 3 ベースラインの点予測 MAPE（式 3.9–3.10）と方向性的中率 DA（式 3.11–3.12） | 単体スクリプト（`run_all.sh`） | 人口動態統計 5-15 表（同梱） | `output/` 配下の検証テーブル・図 |
-| **`generational/`** | APC fit/project → 発行年別 1D 予定率テーブル（世代投影） | KDB CLI（`experience_rate`） | `mortality_apc_panel`（同梱） | `reference_output/` と突合する予定率表 |
+| **`generational/`** | APC fit/project → 発行年別 1D 予定率テーブル（世代投影） | EAS CLI（`experience_rate`） | `mortality_apc_panel`（同梱） | `reference_output/` と突合する予定率表 |
 
 `backtest/` は「Scale BB が点予測に向くか」を検証し（結論：MAPE では劣後だが方向は当てる）、
 `generational/` は「その改善率フレームワークを前向きに回して実務配布形式の率テーブルを作る」段を担う。
@@ -28,7 +28,7 @@ reproduction/
 共有ディレクトリとして矛盾がないことを以下で確認済み。
 
 1. **アルゴリズムコアが同一**：`backtest/vendor/experience_rate/_scalebb_core/` と
-   `generational/KDB/src/experience_rate/_scalebb_core/` は**ビット一致**（現行 KDB とも一致）。
+   `generational/EAS/src/experience_rate/_scalebb_core/` は**ビット一致**（現行 EAS とも一致）。
    両パッケージは同一の Scale BB / APC 実装（§3.2 式 3.1–3.6、§3.3 式 3.7–3.8）を使う。
 2. **入力死亡率データが同一**：両者とも e-Stat 人口動態統計の死因別死亡率が起点。
    共有セル（cancer / cerebrovascular / heart / hypertensive / total）で**完全一致**（差 0）を確認。
@@ -41,7 +41,7 @@ reproduction/
 
 | 項目 | `backtest/` | `generational/` | 備考 |
 |---|---|---|---|
-| `lam_col`（暦年方向平滑化） | 40 | 60 | backtest は KDB 既定（BackTest 報告準拠）。generational は age20 移行で若年ノイズ抑制のため 60。各々の用途で正当（§3.2.3 脚注参照） |
+| `lam_col`（暦年方向平滑化） | 40 | 60 | backtest は EAS 既定（BackTest 報告準拠）。generational は age20 移行で若年ノイズ抑制のため 60。各々の用途で正当（§3.2.3 脚注参照） |
 | 年齢範囲 | 20–89 | 20–85（age20 プリセット） | 設定依存の軽微差 |
 
 > 疾病スラグは両パッケージとも `heart_disease`（Hi05・心疾患・高血圧性除く）で統一済み。
@@ -52,8 +52,8 @@ reproduction/
 # バックテスト（数分で全成果物を再生成）
 cd backtest && bash run_all.sh
 
-# 世代別予定率テーブル（KDB CLI。詳細は generational/README.md §3–4）
-cd generational/KDB && python -m venv .venv && source .venv/bin/activate
+# 世代別予定率テーブル（EAS CLI。詳細は generational/README.md §3–4）
+cd generational/EAS && python -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt && export PYTHONPATH=src
 python -m experience_rate scalebb-apc-fit --source mortality --sex male \
   --disease cancer heart_disease cerebrovascular --use-preset --run-id male_repro

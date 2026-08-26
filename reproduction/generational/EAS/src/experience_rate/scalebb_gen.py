@@ -1,6 +1,6 @@
-"""Scale BB / APC Generational Projection 統合モジュール (KDB 側).
+"""Scale BB / APC Generational Projection 統合モジュール (EAS 側).
 
-KDB の SQLite DB に対して Generational Projection (発行年別 1D テーブル) を
+EAS の SQLite DB に対して Generational Projection (発行年別 1D テーブル) を
 適用するモジュール。
 
 注記 (2026-07-16): 本モジュールが生成する「予定発生率テーブル」の実体は、死因別
@@ -366,7 +366,7 @@ def _resolve_output_dir(output_dir: str | Path | None) -> Path:
         if not p.is_absolute():
             p = PROJECT_ROOT / p
         return p
-    # KDB/data/processed/predicted_rate_tables
+    # EAS/data/processed/predicted_rate_tables
     return PROJECT_ROOT / "data" / "processed" / "predicted_rate_tables"
 
 

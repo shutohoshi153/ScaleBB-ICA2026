@@ -1,6 +1,6 @@
 # §9 Practical Implementation Guidelines
 
-In §7 we repositioned this framework as a scenario generator. In §8 we quantified its sensitivity. This chapter gives guidance for bringing the framework into the assumption workflow of practical work. §9.1 gives guidance for disease-specific calibration based on the backtest results (§5–§6), and for tuning the hyperparameters (§3.2.3). §9.2 gives a systematic answer to an expected objection: "Building a new generator may be a heavy adoption burden." It also shows a step-by-step adoption path. §9.3 reports a real case of integration into an existing system.
+In §7 we interpreted this framework as a generator of direction-validated trend scenarios. In §8 we quantified its sensitivity as a supplementary check. This chapter gives guidance for bringing the framework into the assumption workflow of practical work. §9.1 gives guidance for disease-specific calibration based on the backtest results (§5–§6), and for tuning the hyperparameters (§3.2.3). §9.2 gives a systematic answer to an expected objection: "Building a new generator may be a heavy adoption burden." It also shows a step-by-step adoption path. §9.3 reports a real case of integration into an existing system.
 
 ---
 
@@ -56,4 +56,4 @@ The algorithm core of this framework is a small implementation. It consists of p
 
 ---
 
-*In this chapter, Scale BB-D as a scenario generator became concrete, down to "how to configure it and how to introduce it". The next chapter, §10, faces the limitations of this study — the proxy nature of the data, the limits of long-term verifiability, and the simplicity of the financial demonstration — and shows a path toward future work.*
+*In this chapter, Scale BB-D as a generator of direction-validated trend scenarios became concrete, down to "how to configure it and how to introduce it". The next chapter, §10, faces the limitations of this study — the proxy nature of the data, the limits of long-term verifiability, the fact that the pandemic's own cohort effects are not yet identifiable, and the simplicity of the financial demonstration — and shows a path toward future work.*

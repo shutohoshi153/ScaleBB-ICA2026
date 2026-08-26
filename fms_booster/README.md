@@ -22,6 +22,10 @@
 | `reference_output/verify_fms_input_tables.csv` | 入力テーブル独立検証(V1a-F)の合格記録 | 同梱 |
 | `output/` | 突合モードの出力先(git 追跡外) | — |
 
+## 更新の流れ（作業リポジトリ側）
+
+原本は `ICA/ScaleBB/Research/`（`data/processed/bel_demo/fms_input/`、`docs/`、`scripts/bel_demo/verify_v1b_fms_pv.py`、`output/bel_demo/`）。原本を更新したら本パッケージへコピーし、`Paper_ICA2026_publish/publish.sh` で共有リポジトリ `ScaleBB-ICA2026` に反映する（2026-08-27 に運用を一本化）。
+
 ## 同梱していないもの
 
 - **FMS Booster モデルソース(`Scenario_Model_BELDemo/` = `Base_Model_v251208/` の無改変コピー)** — ベンダー提供物のため本リポジトリ(public)には同梱しない。実行は社内の B-FMS 環境にあるモデル(作業リポジトリ `ValidationTools/BoosterFMS/Scenario_Model_BELDemo/`)を使用すること。データ注入方式のため**モデル改修は 0 行**(定義書 §1)。

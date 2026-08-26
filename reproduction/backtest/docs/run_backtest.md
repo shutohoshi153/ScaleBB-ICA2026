@@ -78,7 +78,7 @@ sex=total について、左パネルに疾病別 MAPE の年次推移、右パ�
 
 ## 6. 定数・設定
 
-**`SCALE_BB_CONFIG`** — KDB の `config.yaml > scalebb_presets` の既定と同一のハイパーパラメータ（§3.2.3）:
+**`SCALE_BB_CONFIG`** — EAS の `config.yaml > scalebb_presets` の既定と同一のハイパーパラメータ（§3.2.3）:
 
 | キー | 値 | 意味 |
 |---|---|---|

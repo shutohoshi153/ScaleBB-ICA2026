@@ -8,8 +8,8 @@
 想定し、これまで **40 歳開始** を既定としていた経験率・予定疾病発生率
 算出パイプラインを **全階層で 20 歳開始** に再構築した。
 
-本ドキュメントは、`KDB/data/RowData/` から生成される parquet パネル、
-KDB CLI / Web UI / REST API、および研究用バックテスト/可視化スクリプト
+本ドキュメントは、`EAS/data/RowData/` から生成される parquet パネル、
+EAS CLI / Web UI / REST API、および研究用バックテスト/可視化スクリプト
 までの **全レイヤの変更点と検証結果** を記録する。
 
 ## 2. 事前調査: 生データ層は既に 20 歳対応
@@ -34,34 +34,34 @@ KDB CLI / Web UI / REST API、および研究用バックテスト/可視化ス�
 | スクリプト | 入力 | 出力 | 年齢フィルタ |
 |---|---|---|---|
 | `scripts/build_disease_panel.py` | e-Stat 5-15, Z3-2, Z4-4, Z5-2, Z68 | `mortality_apc_panel.parquet` 他 | **なし** (全年齢保持) |
-| `KDB/scripts/build_mortality_incidence_panel.py` | `mortality_apc_panel.parquet` | `incidence_panel` (mortality) | **なし** |
-| `KDB/scripts/build_incidence_panel.py` | 各 rate_type パネル | `incidence_panel.csv` | **なし** |
-| `KDB/src/experience_rate/etl.py` | `incidence_panel.csv` | `population_incidence` テーブル | **なし** |
+| `EAS/scripts/build_mortality_incidence_panel.py` | `mortality_apc_panel.parquet` | `incidence_panel` (mortality) | **なし** |
+| `EAS/scripts/build_incidence_panel.py` | 各 rate_type パネル | `incidence_panel.csv` | **なし** |
+| `EAS/src/experience_rate/etl.py` | `incidence_panel.csv` | `population_incidence` テーブル | **なし** |
 
 → **生データ → panel → DB までは変更不要**。問題は下流の分析スクリプト・
 CLI・Web UI に **age_min=40 が default でハードコード** されていた点。
 
 ## 3. 実施変更 — 全ファイル一覧
 
-### 3.1 KDB 本体 (プロダクション)
+### 3.1 EAS 本体 (プロダクション)
 
 | ファイル | 変更箇所 | 変更内容 |
 |---|---|---|
-| `KDB/config.yaml` | `scalebb_presets.defaults.age_min` | 40 → **20** |
-| `KDB/config.yaml` | `scalebb_presets.defaults.lam_col` | 40.0 → **60.0** (若年ノイズ抑制) |
-| `KDB/config.yaml` | `scalebb_presets.generational.issue_age` | 40 → **20** |
-| `KDB/config.yaml` | `scalebb_presets.generational.age_min` | 40 → **20** |
-| `KDB/src/experience_rate/cli.py` | `scalebb-fit --age-min default` | 40 → **20** |
-| `KDB/src/experience_rate/cli.py` | `scalebb-heatmap --age-min default` | 40 → **20** |
-| `KDB/src/experience_rate/cli.py` | `_merge_preset_apc` fallback | 40 → **20** |
-| `KDB/src/experience_rate/scalebb.py` | `run_fit()` / `run_heatmap()` 引数 default | 40 → **20** (×2) |
-| `KDB/src/experience_rate/scalebb_apc.py` | `run_apc_fit()` 引数 default | 40 → **20** |
-| `KDB/src/experience_rate/web/app.py` | `ScaleBBFitRequest.age_min` | 40 → **20** |
-| `KDB/src/experience_rate/web/app.py` | `ScaleBBFitRequest.lam_col` | 40.0 → **60.0** |
-| `KDB/src/experience_rate/web/app.py` | `ScaleBBHeatmapRequest.age_min` | 40 → **20** |
-| `KDB/src/experience_rate/web/static/index.html` | `#sb-fit-age-min` value 属性 | 40 → **20** |
-| `KDB/docs/Scale_BB機能.md` | age_min 既定値表 / サンプルコード | 40 → **20** (5 箇所) |
-| `KDB/README.md` | サンプルコード | 40 → **20** (2 箇所) |
+| `EAS/config.yaml` | `scalebb_presets.defaults.age_min` | 40 → **20** |
+| `EAS/config.yaml` | `scalebb_presets.defaults.lam_col` | 40.0 → **60.0** (若年ノイズ抑制) |
+| `EAS/config.yaml` | `scalebb_presets.generational.issue_age` | 40 → **20** |
+| `EAS/config.yaml` | `scalebb_presets.generational.age_min` | 40 → **20** |
+| `EAS/src/experience_rate/cli.py` | `scalebb-fit --age-min default` | 40 → **20** |
+| `EAS/src/experience_rate/cli.py` | `scalebb-heatmap --age-min default` | 40 → **20** |
+| `EAS/src/experience_rate/cli.py` | `_merge_preset_apc` fallback | 40 → **20** |
+| `EAS/src/experience_rate/scalebb.py` | `run_fit()` / `run_heatmap()` 引数 default | 40 → **20** (×2) |
+| `EAS/src/experience_rate/scalebb_apc.py` | `run_apc_fit()` 引数 default | 40 → **20** |
+| `EAS/src/experience_rate/web/app.py` | `ScaleBBFitRequest.age_min` | 40 → **20** |
+| `EAS/src/experience_rate/web/app.py` | `ScaleBBFitRequest.lam_col` | 40.0 → **60.0** |
+| `EAS/src/experience_rate/web/app.py` | `ScaleBBHeatmapRequest.age_min` | 40 → **20** |
+| `EAS/src/experience_rate/web/static/index.html` | `#sb-fit-age-min` value 属性 | 40 → **20** |
+| `EAS/docs/Scale_BB機能.md` | age_min 既定値表 / サンプルコード | 40 → **20** (5 箇所) |
+| `EAS/README.md` | サンプルコード | 40 → **20** (2 箇所) |
 
 ### 3.2 研究用スクリプト (`scripts/`)
 
@@ -147,7 +147,7 @@ python -m experience_rate scalebb-fit --age-min 40 ...
 
 ```
 [RAW DATA]                                   [20 歳以降のデータを含む]
-  KDB/data/RowData/
+  EAS/data/RowData/
     ├ estat_processed/vital_statistics/5-15_…csv   (死因×5歳×年)
     ├ estat_processed/patient_survey/Z*.csv
     ├ estat_processed/population/pop_5yr_age_…csv
@@ -159,8 +159,8 @@ python -m experience_rate scalebb-fit --age-min 40 ...
     → data/processed/age_period_panel.parquet
     → data/processed/disease_period_panel.parquet
          ↓
-[KDB INCIDENCE LOAD]                         [年齢フィルタ無し]
-  KDB/scripts/build_incidence_panel.py
+[EAS INCIDENCE LOAD]                         [年齢フィルタ無し]
+  EAS/scripts/build_incidence_panel.py
   python -m experience_rate load-incidence
     → population_incidence テーブル
          ↓

@@ -1,6 +1,6 @@
 # §10 Limitations and Future Work
 
-In this chapter, we organize the limitations of this study into 5 areas. For each area, we describe the related future work. We already mentioned most of these limitations in earlier chapters. Here, we place them in the context of the whole paper. We also give concrete paths for future validation and extension.
+In this chapter, we organize the limitations of this study into 6 areas. For each area, we describe the related future work. We already mentioned most of these limitations in earlier chapters. Here, we place them in the context of the whole paper. We also give concrete paths for future validation and extension.
 
 ---
 
@@ -26,10 +26,16 @@ The third limitation concerns the disease-specific calibration guidance in §9.1
 
 The fourth limitation is about the BEL sensitivity demonstration in §8. It is a demonstration with a simple projection model that uses benefit cash flows only and an independence approximation for lapses, and with 8 model points. For financial validation at a practical level, the following work remains. First, re-run it on a practical projection model that insurance companies already use in production. Then reconcile the results at the rate level and the present-value level, including measuring the actual run-time load. Second, validate the financial impact on a real in-force portfolio. This includes the policy distribution, premiums, expenses, and lapse behavior. Third, add the parts of the ESR implementation we did not apply. These are: integration across risk categories, eligible capital and the ESR ratio, the spread adjustment (the general bucket and similar items), and a more precise treatment of MOCE and required-capital integration, which §8.5 only approximated.
 
-## 10.5 Stochastic extension
+## 10.5 The pandemic's own cohort effects are not yet identifiable
+
+The fifth limitation concerns the pandemic itself. The problem setting of this paper (§1.1) notes that part of a pandemic shock may persist as a cohort effect for the generations most exposed — for example, long-term health consequences that differ by age at infection. This study does not identify such an effect, and cannot yet. The panel ends in 2024, so at most two to four post-shock years are observed for any cohort; a cohort effect that unfolds over decades is not separable from the period shock in that window. What the backtest validates is narrower and should be stated as such: a model trained before the shock still gives the right direction of change over a validation window that contains the shock (§6.1–6.2), and the model's treatment of the shock years in training is transparent (§3.2.3, §5.3). The APC cohort-penalty extension of §3.3 is the component built to carry cohort effects, but it is outside the validated scope of this paper.
+
+The future task is to re-run the backtest design of §4 as post-shock years accumulate, with the APC extension included, and to test whether a cohort signal attributable to the pandemic emerges and whether the framework tracks its direction. Until then, statements about generation-specific pandemic effects in this framework are a modelling capability, not a validated finding.
+
+## 10.6 Stochastic extension
 
 Finally, this framework is designed as a deterministic scenario generator. That is enough for the deterministic stresses that the standard regulatory method requires (§2.3). But a stochastic view helps with understanding the risk distribution in ORSA and with quantifying risk appetite. A natural direction is to add a stochastic layer on top of the validated deterministic core. One example is bootstrap generation of $L$ based on the distribution of improvement-rate residuals (§7.4). Integration with an Economic Scenario Generator (ESG) lies on the same line. This means building a systematic operation where disease-risk scenarios and economic-risk scenarios feed the same projection.
 
 ---
 
-*None of these limitations overturns the central conclusion of this study — that explicit improvement-rate outputs with a validated direction work as a scenario generator. Instead, they define its scope of application and the path to refine it to a practical level. The next chapter states the conclusions of this paper.*
+*None of these limitations overturns the central conclusion of this study — that a cause-specific extension of Scale BB carries the direction of long-term disease trends through a pandemic shock, and that this direction-validated output can be varied as trend scenarios. Instead, they define its scope of application and the path to refine it to a practical level. The next chapter states the conclusions of this paper.*

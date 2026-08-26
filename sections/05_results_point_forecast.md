@@ -6,7 +6,9 @@
 
 ## 5.1 Scale BB-D 単体の点予測精度（$y_c = 2014$）
 
-観測を 2014 年で打ち切り、2015–2024 年の 10 年間を予測した場合の Scale BB-D 単体精度を示す。
+観測を 2014 年で打ち切り、2015–2024 年の 10 年間を予測した場合の Scale BB-D 単体精度を表 5.1 に示す。
+
+表 5.1: Scale BB-D 単体の点予測精度（$y_c = 2014$、sex = total）
 
 | 疾病 | MAPE [%] | bias [per $10^5$] | MAPE 2015（1 年先） | MAPE 2024（10 年先） |
 |---|---:|---:|---:|---:|
@@ -27,23 +29,25 @@
 
 3. `cancer` のみ正バイアス（予測過大）。 これは過去の緩やかな低減トレンドを超えて実際の治療進歩が速く進み、Scale BB-D の改善幅が実績に対して控えめだったことによる。
 
-上記 3 点は図 5.1–5.3 に対応する。
+上記 3 点は表 5.1 および図 5.1–5.3 に対応する。
 
-![年次別 MAPE と相対バイアスの推移（cutoff 2014、sex=total）](figures/fig_5_1_overall_mape_bias_by_year.png)
+![](figures/fig_5_1_overall_mape_bias_by_year.png)
 
 図 5.1: 疾病別の年次 MAPE（左）と平均相対バイアス（右）の推移（$y_c = 2014$、sex = total、20–89 歳）。全疾病で予測ホライズンとともに MAPE が単調に拡大し（観察 1）、相対バイアスは `cancer` を除き負方向へ深化する（観察 2）。（再現: `reproduction/backtest/output/figures/overall_mape_bias_by_year.png`）
 
-![心疾患 total の率トラジェクトリ — 観測・平滑化・Scale BB-D 投影と実績 2015–2024 の比較](figures/fig_5_2_heart_disease_total_trajectory.png)
+![](figures/fig_5_2_heart_disease_total_trajectory.png)
 
 図 5.2: 心疾患（sex = total、代表 3 年齢）の観測率・Phase 1 平滑化率・Scale BB-D 投影（$y_c = 2014$）と実績 2015–2024。Scale BB-D（緑破線）は学習期の改善トレンドをそのまま外挿するため、COVID-19 期の超過死亡を含む実績（赤 ×）を系統的に下回る — 観察 2 の負バイアスの典型例である。（再現: `reproduction/backtest/output/figures/heart_disease_total_trajectory.png`）
 
-![悪性新生物 total の率トラジェクトリ — 観測・平滑化・Scale BB-D 投影と実績 2015–2024 の比較](figures/fig_5_3_cancer_total_trajectory.png)
+![](figures/fig_5_3_cancer_total_trajectory.png)
 
 図 5.3: 悪性新生物（sex = total、代表 3 年齢）の同トラジェクトリ。`cancer` では実績の低下が Scale BB-D 投影より速く、投影が実績を上回る（観察 3 の正バイアス）。（再現: `reproduction/backtest/output/figures/cancer_total_trajectory.png`）
 
 ## 5.2 ベースライン比較（$y_c = 2014$）— 全 24 セルで劣後
 
 同一設定で Scale BB-D と 3 ベースライン（§3.4.1）を比較する。
+
+表 5.2: Scale BB-D と 3 ベースラインの MAPE [%] 比較（$y_c = 2014$、sex = total）
 
 | 疾病 | scalebb | naive_last | mean_3pts | loglin_trend | 最良ベースライン | 最良との差 [pp] |
 |---|---:|---:|---:|---:|---|---:|
@@ -56,15 +60,17 @@
 | `liver` | 49.49 | 10.44 | 10.17 | 17.51 | mean_3pts | +39.32 |
 | `hypertensive` | 73.83 | 39.29 | 30.33 | 35.88 | mean_3pts | +43.50 |
 
-Scale BB-D は 24 セル（8 疾病 × 3 性別）すべてで 3 ベースライン全てに劣後する。 最良ベースラインとの差は、改善トレンドが明瞭な疾病（`cancer` / `total` / `heart_disease`）で loglin_trend に +16〜+23pp、トレンドが不明瞭な疾病（`liver` / `hypertensive`）で mean_3pts に +39〜+44pp である。図 5.4 はこの劣後幅を可視化している。sex = total での唯一の例外は `diabetes` の 2015 年単年のみで、ここだけ Scale BB-D が全ベースラインを上回る。
+表を読む前に、粒度に関する注意を述べる。本論文には二つの異なる単位が現れ、混同してはならない。「検証セル」（§3.4.2、§4.3）は、ある疾病 × 性別の内側の 1 年齢区分 × 1 検証年であり、MAPE と DA を計算する単位である。「疾病 × 性別セル」は、ある疾病・性別に属する全検証セルを検証期間全体にわたって集計したものであり、$y_c = 2014$ では 2015–2024 年の 10 年集計 MAPE を指す。後者は 24 個（8 疾病 × 3 性別）存在し、本章および §6 で「全 24 セル」と言うときはこの 24 個を指す。この定義の下で、Scale BB-D は全 24 の疾病 × 性別セルで 3 ベースライン全てに劣後する。最良ベースラインとの差は、改善トレンドが明瞭な疾病（`cancer` / `total` / `heart_disease`）で loglin_trend に +16〜+23pp、トレンドが不明瞭な疾病（`liver` / `hypertensive`）で mean_3pts に +39〜+44pp である。図 5.4 はこの劣後幅を可視化している。より細かい単一検証年の粒度では、sex = total に一つだけ例外がある。2015 年単年に限り `diabetes` が 3 ベースライン全てを上回る。ただし `diabetes` の 10 年集計は最良ベースラインに +16.36pp 劣後したままであり、疾病 × 性別レベルの結果は変わらない。
 
-![Scale BB-D MAPE と最良ベースライン MAPE の差（疾病別 × cutoff 別）](figures/fig_5_4_scalebb_gap_vs_best_baseline.png)
+![](figures/fig_5_4_scalebb_gap_vs_best_baseline.png)
 
 図 5.4: Scale BB-D MAPE − 最良ベースライン MAPE の差 [pp]（正 = Scale BB-D が劣後、sex = total）。$y_c = 2014$（赤）では全疾病で +16〜+44pp の劣後を示す。$y_c = 2021/2022$（橙・緑）では劣後幅が縮小するが符号は正のままである（§5.3）。（再現: `reproduction/backtest/output/cutoff_comparison/figures/scalebb_gap_vs_best_baseline.png`）
 
 ## 5.3 COVID-19 期を学習に含めた場合（$y_c = 2021 / 2022$）
 
 学習打切りを 2021 / 2022 に移し、パンデミック期を学習に含めると、Scale BB-D の MAPE は劇的に縮小する。
+
+表 5.3: 学習 cutoff 別の Scale BB-D MAPE [%]（sex = total）
 
 | 疾病 | $y_c{=}2014$ | $y_c{=}2021$ | $y_c{=}2022$ |
 |---|---:|---:|---:|
@@ -79,7 +85,7 @@ Scale BB-D は 24 セル（8 疾病 × 3 性別）すべてで 3 ベースライ
 
 8 疾病すべてで MAPE が縮小し、その幅は 6〜8 倍に及ぶ（例: `hypertensive` 73.83 → 24.13、`total` 26.01 → 9.33）。同時に bias の絶対値も全疾病で縮小し、`liver` は $y_c{=}2021$ で（−7.8 → +0.1 per $10^5$）、`hypertensive` は $y_c{=}2022$ で（−7.1 → +0.4）符号が負から正へ転じる。これは構造ブレイクを学習に反映することの定量的価値を示しており、COVID-19 が疾病別死亡率に与えた影響の計測として、点予測の劣後とは独立の意義を持つ（図 5.5）。
 
-![学習 cutoff 別の Scale BB-D MAPE（疾病別）](figures/fig_5_5_scalebb_cutoff_comparison.png)
+![](figures/fig_5_5_scalebb_cutoff_comparison.png)
 
 図 5.5: 学習 cutoff 別の Scale BB-D MAPE（sex = total）。パンデミック期を学習に含めた $y_c = 2021$（橙）・$y_c = 2022$（緑）では、$y_c = 2014$（赤）に対して全疾病で MAPE が大幅に縮小する。ただし予測ホライズン（10 年 vs 2–3 年）も同時に短くなっている点に留意（§4.2）。（再現: `reproduction/backtest/output/cutoff_comparison/figures/scalebb_cutoff_comparison.png`）
 
@@ -89,9 +95,9 @@ Scale BB-D は 24 セル（8 疾病 × 3 性別）すべてで 3 ベースライ
 
 点予測精度に関する検証結果は明快である。
 
-- 短期（1–3 年先）: Scale BB-D の MAPE は 10–30% で実務上の許容水準にあるが、それでもベースラインに劣後する。
-- 長期（10 年先）: MAPE は 22–74% に拡大し、劣後幅も最大化する。
-- 全 cutoff・全 24 セルで Scale BB-D は最良ベースラインに MAPE で劣後する。
+- 短ホライズン（$y_c = 2021 / 2022$、2–3 年先、パンデミック期を学習に含む）: Scale BB-D の集計 MAPE は 7–30% で実務上の許容水準にあるが、それでもベースラインに劣後する。
+- 長ホライズン（$y_c = 2014$、10 年先、モデルにとってパンデミックは未知）: 10 年集計 MAPE は 22–74% に及ぶ。その内側で誤差は 1 年先（2015 年）の 10.5–37.0% から 10 年先（2024 年）の 31.0–88.3% へと拡大し、ベースラインとの劣後幅も最大化する。
+- 全 cutoff において、Scale BB-D は全 24 の疾病 × 性別セルで最良ベースラインに MAPE で届かない。$y_c = 2021 / 2022$ では 24 セル中 10 / 7 セルで少なくとも 1 つのベースラインを上回る（3 ベースライン全てを上回るのは各 2 セル）が、最良ベースラインを上回ることはない（§5.3）。
 
 当初目的が「点予測の精度」であったなら、本章の結論は「Scale BB-D は短期点予測には不向きであり、直近水準を持ち越す naive_last や対数線形外挿 loglin_trend の方が高精度」という消極的なものである。 これは Scale BB-D 本来の設計思想（数十年スパンの長期改善トレンドを抽出するモデルであり、翌年の水準を最小誤差で当てる道具ではない）と整合する結果でもある。
 
@@ -99,4 +105,4 @@ Scale BB-D は 24 セル（8 疾病 × 3 性別）すべてで 3 ベースライ
 
 ---
 
-*本章で示した「点予測 MAPE でのベースラインへの一貫した劣後」は、§6 の方向性的中率の発見と対をなす。両者の乖離こそが、§7 で Scale BB-D をシナリオ生成器として再定位する論拠の核心である。*
+*§6 では、同じモデル出力を第二の軸——変化の方向——で測り直す。*

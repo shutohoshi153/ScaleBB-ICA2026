@@ -106,4 +106,4 @@ Finally, we make clear what the limit of this verifiability means. The long-term
 
 ---
 
-*§7 turns this property — an explicit improvement rate $i^*(x, y)$ whose direction has been validated — into the scenario structure that economic-value-based valuation requires (§2.3).*
+*§7 interprets this property — an explicit improvement rate $i^*(x, y)$ whose direction has been validated through a pandemic shock — and asks what it provides for post-pandemic disease assumptions; §8 then checks, as a supplementary exercise, what it is worth under economic-value-based valuation (§2.3).*

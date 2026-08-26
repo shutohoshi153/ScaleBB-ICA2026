@@ -24,6 +24,10 @@ For details, see **[`docs/FMS_BoosterRunCases_Tier1_20260805.md`](docs/FMS_Boost
 | `reference_output/verify_fms_input_tables.csv` | Pass record of the independent input-table verification (V1a-F) | Bundled |
 | `output/` | Output directory for reconciliation mode (not tracked by git) | — |
 
+## How updates flow (working-repository side)
+
+The originals live in `ICA/ScaleBB/Research/` (`data/processed/bel_demo/fms_input/`, `docs/`, `scripts/bel_demo/verify_v1b_fms_pv.py`, `output/bel_demo/`). After updating an original, copy it into this package and publish with `Paper_ICA2026_publish/publish.sh` to the shared repository `ScaleBB-ICA2026` (workflow unified on 2026-08-27).
+
 ## What is NOT bundled
 
 - **The FMS Booster model source (`Scenario_Model_BELDemo/`, an unmodified copy of `Base_Model_v251208/`)** — vendor-supplied, so it is not bundled in this (public) repository. Run against the model in the internal B-FMS environment (working repository `ValidationTools/BoosterFMS/Scenario_Model_BELDemo/`). Thanks to the data-injection approach, **zero lines of model code are modified** (definition document §1).

@@ -23,7 +23,7 @@
 ## 1. 目的
 
 本レポートは、`scripts/scale_bb_apc_model.py` で実装した **APC 拡張 Scale BB**
-モデルを KDB パイプラインに統合し、**男女別** に予定疾病発生率テーブル
+モデルを EAS パイプラインに統合し、**男女別** に予定疾病発生率テーブル
 (1D `[age] per (sex, disease, issue_year)`) を生成するまでの工程と結果をまとめる。
 
 APC を採用する動機は、既報
@@ -108,7 +108,7 @@ CLI からは `--use-preset` で上記を一括適用 (`config.yaml` の
 ### 4.2 男性パイプライン
 
 ```bash
-# PYTHONPATH に src を追加 (KDB 直下で実行)
+# PYTHONPATH に src を追加 (EAS 直下で実行)
 $env:PYTHONPATH = "src"; $env:PYTHONIOENCODING = "utf-8"
 
 # ① APC fit (男性 3 疾病)
@@ -369,8 +369,8 @@ predicted_rate_generational
 
 - [APC 拡張手法書](methodology_apc_extension_20260422.md) — 数式定式化・識別性
 - [従来手法との比較検証](validation_scalebb_vs_traditional_20260422.md) — AP 版 vs 伝統手法
-- `KDB/README.md` — CLI 全般リファレンス
-- `KDB/docs/Scale_BB機能.md` — DB スキーマ詳細
+- `EAS/README.md` — CLI 全般リファレンス
+- `EAS/docs/Scale_BB機能.md` — DB スキーマ詳細
 
 ---
 
@@ -529,6 +529,6 @@ year_lookup が 20 年未来 = 長期改善率 L=1%/年 の蓄積で
 2. **若年コホート数不足**: 2004 年生の γ は観測期間末端 (20 歳到達 = 2024 年)
    のため、実質 1 年分のデータのみ。2025-2029 年のデータが入ると γ(c) 推定が
    安定する
-3. **疾病発生率との対比**: `KDB/data/RowData/cancer_incidenceNCR(2016-2023).xls`
+3. **疾病発生率との対比**: `EAS/data/RowData/cancer_incidenceNCR(2016-2023).xls`
    (がん登録データ) を併用し、**死亡率ベース** と **罹患率ベース** の
    予定率乖離を定量化する拡張を別途検討

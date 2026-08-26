@@ -42,7 +42,7 @@ The **single module that centralizes every path definition** used in the package
 
 - Defines `RAW_VITAL_CSV` (the raw 5-15 CSV), `DISEASE_MAPPING`, `PANEL` (output of `build_panel.py` = input of all downstream scripts), and `OUTPUT_DIR`.
 - Has the side effect of inserting `vendor/` into `sys.path` at import time, so that each script's `from experience_rate._scalebb_core.model import ...` resolves to the bundled core.
-- The original scripts referenced `KDB/src` etc. relative to the repository root; that substitution is confined to this one module (the changed spots in each script are marked `# [REPRO]`).
+- The original scripts referenced `EAS/src` etc. relative to the repository root; that substitution is confined to this one module (the changed spots in each script are marked `# [REPRO]`).
 
 ## build_panel.py — [1] table 5-15 → disease panel (§3.1)
 
@@ -67,7 +67,7 @@ CLI arguments: `--train-cutoff` (default 2014), `--validation-end` (default 2024
 Processing:
 
 1. **Matrix construction** — `build_matrix()` pivots the data for the target disease/sex, ages 20–89, years ≤ cutoff, into an age × year rate matrix.
-2. **fit/project** — calls `fit_scale_bb()` → `project_scale_bb()` with a `ScaleBBConfig` whose hyperparameters equal the KDB defaults: long-term improvement rate L = +1%, convergence year P = 2035, λ_row = λ_col = 40, 2nd-order differences, taper from age 90.
+2. **fit/project** — calls `fit_scale_bb()` → `project_scale_bb()` with a `ScaleBBConfig` whose hyperparameters equal the EAS defaults: long-term improvement rate L = +1%, convergence year P = 2035, λ_row = λ_col = 40, 2nd-order differences, taper from age 90.
 3. **Fit table** — writes observed (`observed_train`), smoothed (`smoothed`), and projected (`projected`) values, distinguished by a `kind` column, to the long-format `tables/fit_long.csv`.
 4. **Validation table** — matches projections against actuals in the validation years and computes `error` (predicted − actual), `rel_error`, and `abs_rel_error` into `tables/validation_long.csv`. Cells with zero actuals get NaN relative errors.
 5. **Aggregation** — `summarize()` writes per-disease/sex MAPE (mean of `abs_rel_error` over cells with actual > 0, ×100), RMSE, bias (mean `error`), and mean relative bias to `tables/validation_summary.csv`; `summarize_per_year()` writes the per-year breakdown to `tables/validation_by_year.csv`.
@@ -129,4 +129,4 @@ Final step that assembles the figures referenced by the paper body into `../../s
 
 ## vendor/experience_rate/_scalebb_core/ — bundled algorithm core
 
-An **unmodified copy** from KDB (`ValidationTools/KDB/src/experience_rate/_scalebb_core/`). The scripts in this package directly call only `ScaleBBConfig` / `fit_scale_bb` / `project_scale_bb` in `model.py` (§3.2, eqs. 3.1–3.6). `apc_model.py` (the APC extension, §3.3) and the other modules are bundled for reference. For an explanation of the core implementation, see the KDB-side documents (`設計書.md` / `design_document.en.md`).
+An **unmodified copy** from EAS (`ValidationTools/EAS/src/experience_rate/_scalebb_core/`). The scripts in this package directly call only `ScaleBBConfig` / `fit_scale_bb` / `project_scale_bb` in `model.py` (§3.2, eqs. 3.1–3.6). `apc_model.py` (the APC extension, §3.3) and the other modules are bundled for reference. For an explanation of the core implementation, see the EAS-side documents (`設計書.md` / `design_document.en.md`).

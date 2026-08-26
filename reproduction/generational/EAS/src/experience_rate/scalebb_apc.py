@@ -1,6 +1,6 @@
-"""Scale BB APC (Age-Period-Cohort) 拡張の KDB 統合モジュール.
+"""Scale BB APC (Age-Period-Cohort) 拡張の EAS 統合モジュール.
 
-KDB 内蔵の ``_scalebb_core.apc_model`` (``fit_scale_bb_apc`` /
+EAS 内蔵の ``_scalebb_core.apc_model`` (``fit_scale_bb_apc`` /
 ``project_scale_bb_apc``) を直接呼び出し、SQLite DB の
 ``scalebb_run`` / ``scalebb_improvement`` / ``scalebb_projection`` テーブルに
 加えて、``scalebb_cohort_effect`` テーブルへ γ(c) を保存する。

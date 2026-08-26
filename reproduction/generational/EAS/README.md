@@ -29,7 +29,7 @@
 ## プロジェクト構成
 
 ```
-KDB/
+EAS/
 ├── README.md                       # 本ファイル
 ├── requirements.txt
 ├── config.yaml                     # 観察年度終了月等の設定
@@ -129,9 +129,9 @@ python -m experience_rate scalebb-gen-table --use-preset `
 ## Scale BB 拡張モデル
 
 SOA (2012) Mortality Improvement Scale BB を疾病発生率/死亡率に応用拡張した
-モデルを、KDB に組み込んだ形で実行・永続化できる。
+モデルを、EAS に組み込んだ形で実行・永続化できる。
 アルゴリズム本体は `scripts/scale_bb_model.py` (repo root) にあり、
-KDB 側は薄いラッパ (`src/experience_rate/scalebb.py`) として動作する。
+EAS 側は薄いラッパ (`src/experience_rate/scalebb.py`) として動作する。
 
 ### ワークフロー (CLI)
 
