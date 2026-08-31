@@ -52,6 +52,20 @@ python3 scripts/verify_v1b_fms_pv.py \
 #    → output/verify_v1b_fms_pv.csv に V1b-①②③ の判定付き突合表
 ```
 
+## Tier 2(2026-09-01 追加)— ケース E + RUN-V
+
+Tier 1 合格(2026-08-31)を受けた追加検証 2 本。定義は **[`docs/FMS_BoosterRunCases_Tier2_20260901.md`](docs/FMS_BoosterRunCases_Tier2_20260901.md)**(Tier 1 定義書からの差分のみ記載)。**Tier 2 も追加のコード改修はゼロ**(変更はすべて入力データ側。Erase PV 修正済みモデルならセル実行順も任意)。
+
+| パス | 内容 |
+|---|---|
+| `docs/FMS_BoosterRunCases_Tier2_20260901.md` | Tier 2 実行ケース定義書(ケース E: 保険料・事業費 CF / RUN-V: 件数増殖 1 千〜10 万件の処理時間実測) |
+| `fms_input_tier2e/BELDemoE_{Input,Assump,Scn,MP}.db` | ケース E 用 SQLite 4 ファイル(DB パスを差し替えるだけ。PROD_CD・率コードは Tier 1 と同一) |
+| `fms_input_tier2e/premium_basis_tier2e.csv` | 保険料基礎の内訳(BASE 基礎・予定利率 1%・付加保険料率 25%) |
+| `fms_input_tier2e/fms_expected_pv_tier2e.csv` | ケース E の成分別ミラー期待値(48 セル) |
+| `fms_input_volume/BELDemoV_MP_{1000,10000,100000}.db` | RUN-V 用 TBL_MP(DB_MP のみ差し替え。他 DB は `fms_input/` を使用。**S02 は必ず OFF**) |
+| `fms_input_volume/fms_expected_volume_{size}.csv` | RUN-V の期待集計(線形性による厳密値) |
+| `scripts/verify_v2b_fms_pv.py` / `scripts/verify_v3_volume_pv.py` | 突合スクリプト(事前モード / `--fms-csv` 突合モード) |
+
 ## 作業リポジトリとのパス対応
 
 定義書・作業指示書の中のパスは作業リポジトリ基準で書かれている。本パッケージとの対応は以下のとおり。

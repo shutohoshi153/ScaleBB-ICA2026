@@ -53,6 +53,20 @@ python3 scripts/verify_v1b_fms_pv.py \
 #    → output/verify_v1b_fms_pv.csv, the reconciliation table with V1b-①②③ verdicts
 ```
 
+## Tier 2 (added 2026-09-01) — Case E + RUN-V
+
+Two follow-up validations after the Tier 1 pass (2026-08-31). Defined in **[`docs/FMS_BoosterRunCases_Tier2_20260901.en.md`](docs/FMS_BoosterRunCases_Tier2_20260901.en.md)** (only the differences from the Tier 1 definition document). **Tier 2 again requires zero code changes** — everything is on the input-data side, and with the Erase PV fix in place the cell execution order is free.
+
+| Path | Content |
+|---|---|
+| `docs/FMS_BoosterRunCases_Tier2_20260901.en.md` | Tier 2 run case definitions (Case E: premium & expense cash flows / RUN-V: run-time measurement with 1k–100k replicated policies) |
+| `fms_input_tier2e/BELDemoE_{Input,Assump,Scn,MP}.db` | 4 SQLite files for Case E (just switch the DB paths; PROD_CD and rate codes are identical to Tier 1) |
+| `fms_input_tier2e/premium_basis_tier2e.csv` | Premium basis breakdown (BASE basis, 1% pricing interest, 25% expense loading) |
+| `fms_input_tier2e/fms_expected_pv_tier2e.csv` | Component-wise mirror expected values for Case E (48 cells) |
+| `fms_input_volume/BELDemoV_MP_{1000,10000,100000}.db` | TBL_MP for RUN-V (switch DB_MP only; other DBs stay on `fms_input/`. **S02 must be OFF**) |
+| `fms_input_volume/fms_expected_volume_{size}.csv` | Expected aggregates for RUN-V (exact, via linearity) |
+| `scripts/verify_v2b_fms_pv.py` / `scripts/verify_v3_volume_pv.py` | Reconciliation scripts (pre-mode / `--fms-csv` reconciliation mode) |
+
 ## Path mapping to the working repository
 
 Paths inside the definition document and the work instruction are written relative to the working repository. They map to this package as follows.

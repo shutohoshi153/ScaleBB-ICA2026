@@ -2,27 +2,30 @@
 
 # reproduction — §3 Reproduction Packages (for Reviewers and Co-authors)
 
-*English translation of [README.md](README.md) (as of 2026-08-05). If the versions disagree, the Japanese version is authoritative.*
+*English translation of [README.md](README.md) (as of 2026-08-31). If the versions disagree, the Japanese version is authoritative.*
 
-This directory packages the validation pipeline of paper §3 "Data and Methods" in a form that can be reproduced and verified standalone.
-It consists of **two complementary packages**, which together cover all of §3.
+This directory packages the validation pipeline of paper §3 "Data and Methods" and the §8 supplementary check (BEL sensitivity demonstration) in a form that can be reproduced and verified standalone.
+It consists of **three complementary packages**, which together cover one end-to-end path: public data → fit and validation → scenario rate tables → projection and sensitivity table.
 
 ```
 reproduction/
 ├── README.md        ← This file (division of roles and consistency)
 ├── backtest/        Point-forecast accuracy + directional accuracy validation   (§3.1 / §3.2 / §3.4 / §5 / §6)
-└── generational/    APC generational assumed-rate table generation             (§3.3; details in generational/README.md)
+├── generational/    APC generational assumed-rate table generation             (§3.3; details in generational/README.md)
+└── bel_demo/        Scenario generator → simple projection → sensitivity table   (§8, Appendix A; details in bel_demo/README.en.md)
 ```
 
-## Division of Roles Between the Two Packages
+## Division of Roles Between the Three Packages
 
 | Package | What it reproduces | Runtime | Input | Main outputs |
 |---|---|---|---|---|
 | **`backtest/`** | Backtest: point-forecast MAPE (Eqs. 3.9–3.10) and directional accuracy DA (Eqs. 3.11–3.12) for 3 cutoffs × ScaleBB × 3 baselines | Standalone scripts (`run_all.sh`) | Vital Statistics table 5-15 (bundled) | Validation tables and figures under `output/` |
 | **`generational/`** | APC fit/project → per-issue-year 1D assumed-rate tables (generational projection) | EAS CLI (`experience_rate`) | `mortality_apc_panel` (bundled) | Assumed-rate tables to be checked against `reference_output/` |
+| **`bel_demo/`** | Scenario rate tables (6 scenarios, Phase 2 re-run only) → BEL projection (Eqs. 8.1–8.2) → Table 8.3, Figure 8.1, Table A.1 | Standalone scripts (`run_all.sh`) | Shares the panel and core with `backtest/`; FSA yield-curve tool (bundled) | Sensitivity table and figure under `output/`, checked against `reference_output/` |
 
 `backtest/` tests "whether Scale BB is suited to point forecasting" (conclusion: it loses on MAPE but gets the direction right),
-while `generational/` covers the stage of "running the improvement-rate framework forward to produce rate tables in a practice-ready distribution format."
+`generational/` covers the stage of "running the improvement-rate framework forward to produce rate tables in a practice-ready distribution format,"
+and `bel_demo/` covers the stage of "feeding those rate tables into a valuation model to obtain a regulatory-scenario sensitivity table."
 Their scopes do not overlap.
 
 ## Consistency Between the Two Packages (Verified, 2026-07-22)
